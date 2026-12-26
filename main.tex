@@ -1,0 +1,1166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Orthogonality in five dimensions and Borsuk partitions of subsets of the three-sphere}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\spn}{span}
+\newcommand{\Sph}{S^3}
+\newcommand{\proj}{\pi}
+
+\title{Orthogonality in five dimensions and Borsuk partitions\\of subsets of the three-sphere}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Any finite family of nonzero vectors in Euclidean five-space with
+pairwise nonnegative inner products has a five-colourable
+orthogonality graph. In particular the graph of main diagonals
+of every negatively self-polar four-polytope has chromatic number
+five. We also prove that every subset of a sphere in Euclidean
+four-space with positive diameter admits a partition into at most
+five sets of strictly smaller diameter, with a uniform contraction
+factor. For diametral angles at most a right angle four parts suffice.
+The finite colouring argument chooses a minimum-weight edge and
+uses supporting lines to free a colour at one endpoint. The
+infinite case requires a separate analysis of the neighbours of
+a point of accumulation.
+\end{abstract}
+
+\section{Results and their relation}
+
+A family of nonzero vectors has an \emph{orthogonality graph},
+with two vectors adjacent when their inner product is zero.
+Our first result concerns families with no negative inner products.
+
+\begin{theorem}\label{thm:orth}
+Let $V$ be a finite family of nonzero vectors in $\R^5$ with
+$x\cdot y\ge0$ for all $x,y\in V$. Then $V$ can be coloured with
+at most five colours so that $x\cdot y>0$ whenever $x$ and $y$
+have the same colour.
+\end{theorem}
+
+The five coordinate vectors show sharpness. Equivalently, the
+indices of a real positive semidefinite, entrywise nonnegative
+matrix of rank at most five and positive diagonal can be partitioned
+into at most five classes such that each induced principal submatrix
+is strictly positive entrywise. Indeed these matrices are precisely
+the Gram matrices in the theorem. For a factorisation $A=BB^T$
+with $B$ entrywise nonnegative, a simpler observation gives
+$\operatorname{rank} A$ colours. Choose a basis of the column space
+from the columns of $B$. Every row is positive somewhere among
+these columns, as otherwise the entire row would vanish. A choice
+of such a column gives its colour. Theorem~\ref{thm:orth} imposes
+no sign condition on the factors.
+
+For a set $X$ of positive finite diameter let $b(X)$ be the least
+number of nonempty parts in a partition of $X$ such that each part
+has diameter strictly smaller than $\diam X$. We use Euclidean
+distance. A sphere means the surface of a ball. Translation and
+dilation allow us to work on $\Sph=\{x\in\R^4:|x|=1\}$.
+The \emph{diametral angle} $\theta$ is determined by
+\[
+ \cos\theta=\inf_{x,y\in X}x\cdot y,\qquad
+ \diam X=\sqrt{2-2\cos\theta}.
+\]
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $\tau<1$ such that every
+$X\subset\Sph$ of positive diameter $D$ can be partitioned into
+at most five parts of diameter at most $\tau D$. If $\theta\le\pi/2$
+then four parts suffice, with the same $\tau$.
+\end{theorem}
+
+The five vertices of a regular $4$-simplex require five parts.
+At $\theta=\pi/2$ the four coordinate unit vectors are pairwise
+diametral, and one can adjoin a small closed spherical neighbourhood
+of $(1,1,1,1)/2$ without increasing the diameter.
+Our proof gives no numerical value for $\tau$. It uses the
+common sphere hypothesis and does not determine the Borsuk
+number of arbitrary bounded sets in $\R^4$.
+
+The link between the theorems is particularly short for finite
+$X$ with $\cos\theta=-c\le0$. The lifted vectors
+\[
+ v_x=(x,\sqrt c)\in\R^5,\qquad v_x\cdot v_y=x\cdot y+c\ge0
+\]
+are orthogonal precisely for diametral pairs. By
+Theorem~\ref{thm:orth} each colour class avoids such pairs, hence
+has strictly smaller diameter by finiteness. For arbitrary $X$ with $\cos\theta\le0$
+the same graph colouring follows by compactness, since the edge
+constraints are closed in the compact product $\{1,\ldots,5\}^X$
+and every finite collection is satisfiable. But a set containing
+no diametral pair can still have the original diameter as a
+supremum, as happens on deleting one endpoint of a closed
+great-circle arc of length less than $\pi$. We therefore construct
+compact covers in the infinite case.
+
+\paragraph{Earlier work.}
+The public notes \cite{SagerRight} formulate the orthogonality
+question as $c(5)$ and give the lift above, the case of four
+orthogonal directions and a quadrant recolouring for triangles.
+The edge projection in \cite{SagerEdge} gives a necessary
+concentric ball condition for finite spherical counterexamples
+(Theorem~V) and the notes report a five-part result up to
+$\arccos(-0.4579)$ in the obtuse range (Theorem~B5).
+We use the edge projection also for compact sets.
+The supporting-line comparisons below are motivated by the
+coordinates and support inequalities of \cite{SagerReduction}.
+At $120^\circ$ the three-contact result of \cite{SagerClosed}
+already includes a diametral triangle. Appendix~\ref{sec:triangle}
+gives the spherical argument, including a version of the rotation
+argument of those notes.
+
+For finite sets of diameter one on a $3$-sphere of radius
+$>1/\sqrt2$, equivalently $\theta<\pi/2$, Kupavskii
+\cite[Theorem~2(2)]{Kupavskii} proves four-colourability of the
+diameter graph. For finite sets at equality see
+\cite[Lemma~N$'$]{SagerRight}. Section~\ref{sec:ends} handles
+nonobtuse angles by estimating the projection of every diametral
+chord. Only this part uses a computer calculation, a short integer
+check for the three-dimensional estimate in Appendix~\ref{sec:3d}.
+
+\section{Orthogonality in five dimensions}\label{sec:finite}
+
+In this section $V$ is a finite set of nonzero vectors in $\R^5$
+with pairwise nonnegative inner products. We call orthogonal
+vectors adjacent and denote the neighbours of $x$ by $N(x)$.
+An independent set contains no adjacent pair. Normalising the
+vectors and identifying coincident images preserves the problem.
+All angles in the plane are measured in degrees modulo $360$.
+
+\subsection{Three orthogonal directions}
+
+The quadrant recolouring in \cite[Lemmas~T1--T2]{SagerRight}
+suggests freeing two colours for two of the vertices. We choose
+the orientation by maximising a ratio of lengths.
+
+\begin{lemma}\label{lem:orthogonal-triple}
+Let $V\subset\R^5\setminus\{0\}$ be finite with pairwise nonnegative
+inner products. Suppose there are three mutually orthogonal nonzero
+vectors $p,q,r$, each having nonnegative inner product with every
+member of $V$. Then $V$ admits a colouring with at most five colours
+such that vectors of the same colour have strictly positive inner
+product. The three vectors need not belong to $V$.
+\end{lemma}
+
+\begin{proof}
+Adjoin $p,q,r$ and normalise all vectors to unit length, giving
+coincident images the same colour. Write
+\[
+ x=x_p p+x_q q+x_r r+T_x,\qquad
+ x_p,x_q,x_r\ge0,\qquad T_x\perp\spn\{p,q,r\}.
+\]
+It suffices to colour $U=\{x:T_x\ne0\}$ and $p,q,r$. Indeed, any
+remaining $x$ can take the colour of a vertex with positive
+coefficient in $x$. If, for instance, $x_p>0$, every vector $y$
+already of the colour of $p$ has $y_p>0$, so $x\cdot y\ge x_p y_p>0$.
+
+Give $U$ four colours according to the quadrant of $T_x$, using
+\[
+ (0,90],\quad (90,180],\quad (180,270],\quad (270,360].
+\]
+Within a quadrant the projections have strictly positive inner
+products. Give $p,q$ two distinct quadrant colours and $r$ colour
+five. Move each neighbour of $p$ in its chosen quadrant and each
+neighbour of $q$ in its chosen quadrant to colour five. We choose
+the quadrants so that all moved vectors have positive $r$-coordinate
+and every pair drawn one from each group has positive inner product.
+
+Suppose first that we can label the vertices so that both sets
+\[
+ A=\{x\in U:x_p=0\},\qquad B=\{z\in U:z_q=z_r=0\}
+\]
+are nonempty. Since $T_x\cdot T_z=x\cdot z\ge0$ for $x\in A$, $z\in B$,
+any one $x\in A$ confines the directions of $B$ to a closed
+semicircle. Take the first direction of $B$ along that semicircle
+as zero. Then $B$ has directions in $[0,180]$, and comparison with
+a vector of direction zero in $B$ puts $A$ in $[-90,90]$.
+Choose $(90,180]$ for $p$ and $(180,270]$ for $q$. The first group
+is empty and the second avoids $B$, so its members have $x_q=0$
+and $x_r>0$.
+
+Otherwise we may label the vertices so that, on $U$,
+\[
+ x_p=0\ \text{or}\ x_q=0\quad\Longrightarrow\quad x_r>0.
+\]
+Indeed, if some vector in $U$ is orthogonal to two vertices, the
+third has no neighbour in $U$ by the preceding case distinction,
+and we take it as $r$. If no such vector exists any labelling works.
+Among neighbours $z$ of $p$ in $U$ choose one maximising
+$|T_z|/z_r$, and set its direction to zero. If there are none,
+choose the axes arbitrarily. Use $(0,90]$ for $p$ and $(90,180]$
+for $q$. If $x,y$ from the respective groups were orthogonal, then
+$x_p=z_p=y_q=0$ and $z\cdot y\ge0$ would give
+\[
+ \frac{T_x}{x_r}\cdot\frac{-T_y}{y_r}=1,\qquad
+ \frac{T_z}{z_r}\cdot\frac{-T_y}{y_r}\le1.
+\]
+But $-T_y$ has direction in $(-90,0]$, making a strictly smaller
+angle with $T_z$ than with $T_x$. The latter angle is acute by the
+first equality, so maximality of $|T_z|/z_r$ makes the second inner
+product strictly larger than the first. This proves the lemma.
+\end{proof}
+
+\subsection{A minimum-weight edge}
+
+\begin{proof}[Proof of Theorem~\ref{thm:orth}]
+Assume the vectors of $V$ are distinct unit vectors.
+If there is no edge then one colour suffices. If there is a
+triangle, apply Lemma~\ref{lem:orthogonal-triple}. Otherwise put
+\[
+ h=\sum_{x\in V}x,\qquad h_x=h\cdot x\ge1,
+\]
+and choose an edge $pq$ minimising $h_p^2+h_q^2$. Put
+$a=h_p$, $b=h_q$ and write
+\[
+ h=ap+bq+\lambda r,\qquad x=P_xp+Q_xq+R_xr+\pi_x
+\]
+where $p,q,r$ are orthonormal, $\lambda\ge0$, and $\pi_x$ lies in
+the plane perpendicular to all three vectors. If $\lambda=0$ any
+such $r$ will do. The coordinates $P_x,Q_x$ are nonnegative
+and cannot both vanish, by absence of triangles.
+
+The set $E=\{x\in V:R_x<0\}$ is independent. Indeed if $x,y\in E$
+were adjacent, then
+\[
+ a^2+b^2\le h_x^2+h_y^2
+ \le ((ap+bq)\cdot x)^2+((ap+bq)\cdot y)^2
+ \le a^2+b^2 .
+\]
+The middle inequality follows from $0<h_x\le(ap+bq)\cdot x$ and
+likewise for $y$. Equality throughout gives $ap+bq=h_xx+h_yy$,
+which is impossible on taking inner products with $r$.
+
+For $x\in N(q)\setminus\{p\}$ we have $Q_x=0$ and $0<P_x<1$.
+By minimality of $pq$, $h_x\ge a$, so $\lambda R_x=h_x-aP_x>0$.
+In particular $R_x>0$. The analogous fact holds at $p$. Thus
+neither endpoint has a neighbour in $E$, and in
+$H=V\setminus(E\cup\{p,q\})$ at least two of $P_x,Q_x,R_x$ are
+positive. Consequently every edge $xy$ in $H$ has
+$\pi_x\cdot\pi_y<0$.
+
+\medskip\noindent
+\emph{Freeing a colour.}
+Give $E\cup\{p\}$ colour five and $q$ colour one. Each point of $H$
+with zero projection has no neighbour in $H$, so give it colour two.
+Using an oriented angular coordinate to be chosen, give the remaining
+points of $H$ colours one through four by the respective directions
+of their projections in
+\[
+ (0,90),\quad [90,180),\quad [180,270),\quad [270,360].
+\]
+Write $D_j$ for the points assigned by the $j$th interval.
+All four groups are independent because their projections
+have nonnegative inner products within each group.
+
+To remove conflicts with $q$ we need to move the members of
+$X=N(q)\cap D_1$. These points are independent and none is adjacent
+to $p$, by absence of triangles. Each can move to colour five,
+two or four if it has no neighbour in $E,D_2$ or $D_4$, respectively.
+All such moves can be made simultaneously. Thus it suffices to
+choose the axes so that no $x\in X$ has neighbours in all three sets.
+
+\medskip\noindent
+\emph{Two supporting directions.}
+For $x\in N(q)\setminus\{p\}$ put
+\[
+ U_x=\pi_x/P_x,\qquad \rho_x=R_x/P_x>0.
+\]
+Since $Q_x=0$, dividing $x\cdot z\ge0$ by $P_x$ gives
+\begin{equation}\label{eq:support}
+ (-\pi_z)\cdot U_x\le P_z+R_z\rho_x \qquad (z\in V),
+\end{equation}
+with equality on edges. Among such $x$ with a neighbour in $E$
+and a neighbour in $H$, choose $x_*$ minimising $\rho_x$.
+If there is none, any axes work. Write $\rho_*=\rho_{x_*}$
+and $U_*=U_{x_*}$.
+
+Take $y\in N(x_*)\cap E$ and $z\in N(x_*)\cap H$.
+Since $R_y<0\le R_z$, a convex combination $f$ of $y,z$ has
+$R_f=0$. We have $P_y>0$ because $y$ is not adjacent to $p$.
+If the coefficient of $y$ vanishes, then $R_z=0$ so also $P_z>0$.
+Hence $P_f>0$ in all cases. By linearity \eqref{eq:support} holds
+for $f$ with equality at $x_*$. Thus $\nu=-\pi_f$ satisfies
+\[
+ \nu\cdot U_x\le P_f=\nu\cdot U_*,\qquad \nu\ne0.
+\]
+Use $\nu$ as angular origin, and choose the sense of rotation so that
+$x_*\notin D_1$. This is possible since the two open first quadrants
+are disjoint.
+
+Suppose $x\in X$ has neighbours in $E,D_2,D_4$. Take
+$w_j\in N(x)\cap D_j$ for $j=2,4$ and put $n_j=-\pi_{w_j}$.
+Their angles $\eta,\omega$ lie in $[-90,0)$ and $[90,180]$,
+respectively. Both have positive inner product with $\pi_x$, so
+writing $\alpha\in(0,90)$ for the angle of $\pi_x$ gives
+\[
+ \alpha-90<\eta<0<\omega<\alpha+90.
+\]
+In particular $\omega-\eta<180$ and $\nu$ is a strictly positive
+linear combination of the independent vectors $n_2,n_4$.
+Apply \eqref{eq:support} to $w_j$ at $x$ and $x_*$, using equality
+at $x$ and the minimality of $\rho_*$. This gives
+\[
+ n_j\cdot(U_x-U_*)\ge R_{w_j}(\rho_x-\rho_*)\ge0
+ \qquad (j=2,4).
+\]
+Since $\nu\cdot(U_x-U_*)\le0$, both inner products vanish.
+It follows that $U_x=U_*$, a contradiction since $x$ lies in
+$D_1$ and $x_*$ does not. This justifies the recolouring and
+proves the theorem.
+\end{proof}
+
+\subsection{Main diagonals of negatively self-polar polytopes}
+
+Write $P^\circ=\{z:z\cdot y\le1\text{ for all }y\in P\}$.
+The following answers the four-dimensional case of the question in
+\cite[Question~9.4]{Jensen}.
+
+\begin{proposition}\label{prop:jensen}
+Let $P=-P^\circ$ be a four-dimensional polytope in $\R^4$.
+The graph on its vertices joining $v,w$ when $v\cdot w=-1$
+has chromatic number five.
+\end{proposition}
+
+\begin{proof}
+The vectors $(v,1)$ have pairwise nonnegative inner products, and
+orthogonality is exactly adjacency. Theorem~\ref{thm:orth} gives
+the upper bound. The lower bound is due to Lov\'asz and Jensen
+as explained in \cite[Theorem~8.2]{Jensen}. We include an argument.
+
+The closed convex cone
+$K=\{t(y,1):y\in P,\ t\ge0\}\subset\R^5$ equals its dual for
+the nonnegative inner product convention. Indeed the origin lies
+in the interior of $P$, since $P^\circ$ is bounded. Thus any nonzero
+dual vector has positive last coordinate. After scaling that
+coordinate to one, the dual condition is exactly membership of
+the first four coordinates in $-P^\circ=P$.
+
+For $x\in S^3\times\{0\}$ let $u(x)$ be the nearest point of $K$
+and put $w=u(x)-x$. The projection inequality
+$w\cdot(z-u(x))\ge0$ for $z\in K$, applied first to $0,2u(x)$,
+gives $w\cdot u(x)=0$ and hence $w\in K$. Conversely
+$u(x)\cdot(z-w)\ge0$ for $z\in K$, so $w=u(-x)$.
+Both projections are nonzero because $K$ contains no nonzero
+horizontal vector, and they depend continuously on $x$.
+
+Normalise $u(x)$ to last coordinate one, obtaining $(y(x),1)$.
+Choose convex coefficients on the vertices of $P$ continuously
+representing $y(x)$. For example, use the barycentric subdivision
+of $P$, assigning to the barycentre of each face the uniform
+weights on its vertices and extending affinely on every simplex.
+Every pair of vertices with positive weights at opposite arguments
+is adjacent, since the two projected vectors are orthogonal and
+all inner products between lifted vertices are nonnegative.
+A colouring with at most four colours would therefore give a
+continuous map from $S^3$ to the three-dimensional probability
+simplex by summing weights of each colour, with disjoint supports
+at opposite points. The Borsuk--Ulam theorem in the affine hull
+of the simplex rules this out.
+\end{proof}
+
+\section{The two ends of the angular range}\label{sec:ends}
+
+From now on $Y\subset\Sph$ is compact with positive diameter $D$.
+Two points are \emph{adjacent} if their distance is $D$, and
+$N(q)$ denotes the set of neighbours of $q$. We call a set
+\emph{independent} if it contains no adjacent pair. A finite cover of $Y$ by
+compact independent sets gives a strict partition, since the
+diameter of each nonempty set is attained. Conversely, taking the
+closures of the parts of a strict partition gives such a cover.
+
+\subsection{A projection for nonobtuse angles}
+
+Put $t=\cos\theta\ge0$ and take a point $z$ of least norm in
+$\conv Y$. Its norm $a$ is positive, since the squared norm of any
+convex combination is at least the sum of the squared coefficients.
+Put $e=z/a$. Differentiating the squared norm on each segment
+from $z$ to a point $x\in Y$ gives $e\cdot x\ge a$.
+Thus a convex representation of $z$ uses only points of the
+supporting hyperplane $e\cdot x=a$. By Carath\'eodory's theorem in
+this hyperplane we may take at most four coefficients $\lambda_i$,
+whence
+\[
+ a^2\ge t+(1-t)\sum_i\lambda_i^2\ge(1+3t)/4.
+\]
+
+For a diametral pair $x,y$ write
+$r=|e\cdot(x-y)|/D$ and $u=\sqrt{(1-t)/(1+t)}\in(0,1]$.
+The vectors $x-y,x+y$ are nonzero and orthogonal, and
+$e\cdot(x+y)\ge2a+rD$. Hence
+\[
+ 1\ge r^2+\frac{(e\cdot(x+y))^2}{2(1+t)}
+ \ge r^2+\left(\sqrt{1-u^2/2}+ur\right)^2.
+\]
+The expression inside parentheses is concave in $u$ and thus at
+least $\min(1,1/\sqrt2+r)$. Either $r=0$ or
+$r^2+(1/\sqrt2+r)^2\le1$. This gives
+\[
+ r\le(\sqrt6-\sqrt2)/4=\sin(15^\circ).
+\]
+Consequently projection onto $e^\perp$ preserves at least a fraction
+$\cos(15^\circ)$ of the length of \emph{every diametral chord}.
+The projection of $Y$, divided by $D$, has diameter at most one.
+Lemma~\ref{lem:3d} in Appendix~\ref{sec:3d} covers it by four compact
+sets of diameter less than $\cos(15^\circ)$. Their inverse images
+in $Y$ form a compact independent cover, proving $b(Y)\le4$.
+
+\subsection{A simplex covering for large angles}
+
+We recall the regular simplex partition
+(cf.\ \cite[Proposition~S]{SagerRight}). Identify $\R^4$ with
+$\mathbf 1^\perp\subset\R^5$, where $\mathbf 1=(1,\ldots,1)$.
+Take the five closed regions of $\Sph$ specified by the index $i$
+of a largest coordinate. We show that inner products within each
+region are at least $-2/3$.
+
+Let $x,y$ minimise the inner product in one region, and put
+$a=x_i>0$, $b=y_i>0$. We need only consider $x\cdot y=-\eta<0$.
+We have $\eta<1$, since the region contains no antipodal pair.
+Write $g_j=\mathbf1/5-e_j$, with $e_j$ the coordinate vectors.
+Then $x=\sum_{j\ne i}(a-x_j)g_j$, and likewise for $y$.
+For each positive coefficient of $x$, both signs of a sufficiently
+small perturbation $(x+s g_j)/|x+s g_j|$ stay in the region.
+Stationarity gives $y_j=-\eta x_j$ there. Similarly $x_j=-\eta y_j$
+for positive coefficients of $y$. Consequently $x_j=y_j=0$ at
+common positive coefficients.
+
+Let $m,n$ count the coefficients positive only for $x$, respectively
+only for $y$, and let $k$ count those positive for neither,
+including $i$. Summing the coordinates gives
+\[
+ mb=\eta(n+k)a,\qquad na=\eta(m+k)b.
+\]
+Thus $m,n\ge1$, $m+n\le4$, and
+$\eta^2=mn/((n+k)(m+k))\le4/9$ by the four possibilities
+$(1,1),(1,2),(1,3),(2,2)$ up to exchange.
+This covers $Y$ by five compact independent sets if
+$\cos\theta<-2/3$. In the remaining sections we write
+\[
+ \cos\theta=-c,\qquad 0<c\le2/3,\qquad
+ x\sim y\ \Longleftrightarrow\ x\cdot y=-c.
+\]
+
+\section{Compact covers from an edge}\label{sec:edge}
+
+A special case will be proved in Appendix~\ref{sec:triangle}.
+
+\begin{proposition}\label{prop:triangle}
+If $c=1/2$ and $Y$ contains three pairwise adjacent points,
+then $b(Y)\le5$.
+\end{proposition}
+
+For the rest of this section, if $c=1/2$ we assume there is no such
+triangle. The reason for separating this case is visible in the
+following planar construction.
+
+\subsection{The cap and the four quadrants}
+
+Fix an edge $p\sim q$. Let $P=\{p,q\}^{\perp}$, let $\proj$ denote
+orthogonal projection onto this two-dimensional plane, and let
+$A$ denote projection onto its orthogonal complement. Put
+\[
+ F=\{x\in Y:(p+q)\cdot x\ge1-c\},\qquad
+ H=\{x\in Y:(p+q)\cdot x\le1-c\}.
+\]
+The set $F$ is the intersection of $Y$ with the closed cap of
+angular radius $\theta/2$ about $(p+q)/|p+q|$.
+If $x,z\in F$ are adjacent, then
+$(p+q)\cdot(x+z)\ge2(1-c)=|p+q||x+z|$,
+so $x+z=p+q$ and $x,z\in H$. In particular $N(p)\cap F=\{q\}$.
+
+For $x\in H$ the inequalities $p\cdot x,q\cdot x\ge-c$ and
+$(p+q)\cdot x\le1-c$ put $Ax$ in the closed triangle with vertices
+\[
+ p,\quad q,\quad b=-\frac{c}{1-c}(p+q).
+\]
+Indeed these are the three intersections of pairs of boundary lines.
+Distinct vertices have inner product $-c$. Thus $Ax\cdot Az\ge-c$
+for $x,z\in H$, with equality only for disjoint supports in
+barycentric coordinates. In particular, if equality holds then at
+least one projected point is a vertex. The vertices $p,q$ lift
+only to themselves. Since $|b|^2=2c^2/(1-c)$, for $c>1/2$ the
+vertex $b$ has no lift, and for $c=1/2$ a lift would complete the
+excluded triangle.
+
+We record a convention about axes in $P$. For any set $V$ of unit
+directions let
+\[
+ V^*=\{d\in P:d\cdot v\ge0\text{ for all }v\in V\}.
+\]
+The unit directions of $V^*$ orthogonal to some $v\in V$ lie on its
+boundary and number at most two. Indeed a proper closed convex cone
+in the plane is contained in a closed half-plane and has at most
+two boundary rays, allowing also a line or a ray. For $V$ empty
+there is no orthogonal pair to consider. Thus, for finitely many
+such sets $V$, we may avoid all these directions on the axes of the
+quadrants by an arbitrarily small rotation.
+
+For a suitable choice of four closed quadrants we have
+\begin{equation}\label{eq:outside}
+ \begin{gathered}
+ x,z\in H\setminus\{p,q\},\quad
+ \proj x,\proj z\text{ in the same quadrant}\\
+ \Longrightarrow\quad x\not\sim z .
+ \end{gathered}
+\end{equation}
+We count zero as belonging to every quadrant. By the triangle
+argument, only $c<1/2$ needs care. For a possible adjacent pair,
+say $Ax=b$ and $Az\in[p,q]$, the projections $\proj x,\proj z$
+must be orthogonal and both are nonzero, by strict convexity of
+the unit disc. All such pairs of lifts have nonnegative transverse
+inner product, since $b\cdot Az=-c$. Take $V$ to consist of the
+directions of all $\proj x$ with $Ax=b$. Then $\proj z\in V^*$.
+Choosing axes as above excludes the orthogonal pair in a common
+closed quadrant. This proves \eqref{eq:outside}, with at most
+finitely many forbidden axis directions.
+
+\subsection{Keeping the colours closed at an endpoint}
+
+The cap and projection are from \cite[Lemmas~1--4 and $4^*$]{SagerEdge}.
+In a finite set one can use the open cap and half-open quadrants.
+For a compact cover the cap may accumulate at both endpoints, and
+points moving towards an endpoint need a separate argument.
+
+\begin{lemma}\label{lem:edge}
+Let $p\sim q$ under the assumptions of this section.
+Each of the following conditions implies $b(Y)\le5$.
+\begin{enumerate}
+\item Every point of $N(q)\setminus\{p\}$ has nonzero projection to
+$P$, and the directions of these projections miss an open arc of
+length greater than $\pi/2$.
+\item We have $c>1/2$, $r=-2cq-p\in Y$, $|N(q)|\ge3$, and there
+exists a unit $h\in P$ with $h\cdot y\ge0$ for all $y\in N(q)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $V$ for the set of defined directions of $\proj y$ for
+$y\in N(q)$. In the first case choose a closed quadrant $I$ strictly
+inside the omitted arc, meaning that all its unit directions lie in
+that arc. In the second case the only neighbours of $q$ with zero
+projection are $p,r$, by intersecting the line $q\cdot y=-c$ in
+$P^\perp$ with the unit circle. Hence $V$ is nonempty.
+We can choose adjacent quadrants $I,J$ and $v\in V$ such that
+\begin{equation}\label{eq:quarters}
+ h\cdot d<0\ (d\in I,\ |d|=1),\qquad
+ v\cdot d<0\ (d\in J,\ |d|=1).
+\end{equation}
+Indeed choose $v$ making an angle $\alpha\in(0,\pi/2]$ with $h$,
+rotating $h$ slightly first if $V=\{h\}$. Measure angles from $-h$
+in the sense of rotation from $h$ to $v$. Use the quadrants centred
+at $-\pi/4+\alpha/2$ and $\pi/4+\alpha/2$.
+In both cases $I$ misses $V$. The strict choices allow a small
+rotation so that \eqref{eq:outside} holds and the axes avoid the
+boundary directions of $V^*$ specified above.
+
+For positive integers $j$ put
+\[
+ Q_j=Y\cap\overline B(p,1/j),\qquad
+ B_j=\{x\in F:x\sim y\text{ for some }y\in Q_j\}.
+\]
+These sets are compact. The $B_j$ decrease to $\{q\}$ because
+$F\cap N(p)=\{q\}$. We will move $B_j$ out of the cap colour.
+
+\emph{Local assertion.} For all sufficiently large $j$, if
+$x\in B_j\setminus\{q\}$ and $z\in Y$ have projections in a common
+quadrant, then $x\not\sim z$, with the possible exception $z=r$
+in case 2.
+
+Suppose otherwise. Pass to a subsequence with a fixed quadrant,
+$x_j\in B_j\setminus\{q\}$, $x_j\sim z_j$, $z_j\to z\in N(q)$ and
+$d_j=(x_j-q)/|x_j-q|\to d$. For any $w\in N(q)$ we have
+$d_j\cdot w\ge0$. If $y_j\in Q_j$ witnesses $x_j\in B_j$, then
+$d_j\cdot y_j\le0$ and also $d_j\cdot z_j\le0$.
+Consequently $d\perp p,z$, and $d\perp q$ by the unit lengths.
+Thus $d\in P\cap V^*$ and $d$ belongs to the chosen quadrant.
+If $\proj z\ne0$, the two nonzero orthogonal vectors $d,\proj z$
+in that closed quadrant would lie on the axes, contrary to their
+choice.
+
+It remains to consider $z=p$, or $z=r$ in case 2.
+Put $s=\sqrt{1-c^2}$ and $p=-cq+su_0$ with $|u_0|=1$,
+$u_0\perp q$. Suppress the index $j$ in the decompositions
+\[
+ x_j=(1-a)q+\beta u_0+w,\qquad
+ z_j=(-c+e)q+\gamma u_0+w',\qquad w,w'\in P.
+\]
+Here $a=|x_j-q|^2/2>0$, $e\ge0$, $w\cdot w'\ge0$, and
+$s\beta\ge(1-c)a>0$ because $x_j\in F$. We have
+\[
+ x_j\cdot z_j+c=ca+(1-a)e+\beta\gamma+w\cdot w'.
+\]
+For $z=p$ this is eventually positive since $\gamma\to s$.
+For $z=r$ we have $s\beta\le ca$ by $x_j\cdot r\ge-c$,
+and $\gamma^2\le s^2+2ce-e^2$ gives $\gamma+s\ge-ce/s$.
+The expression is therefore at least
+$ca-s\beta+(1-a-c\beta/s)e$, positive eventually if $e>0$.
+If $e=0$, then $\gamma>-s$ since $z_j\ne r$, again giving
+strict positivity. This proves the local assertion.
+
+\emph{The cover.} Choose $j$ sufficiently large, abbreviate
+$Q=Q_j$, $B=B_j$, and set
+\[
+ M=(H\setminus\operatorname{int}Q)\cup B.
+\]
+Here and below neighbourhoods are relative to $Y$.
+We may assume that $Q$ is independent and that $M$ contains $q$
+but not $p$. By \eqref{eq:outside} and the local assertion,
+nonexceptional points of $M$ projecting into the same quadrant
+are independent, where the exceptional points are $q$ and, in
+case 2, $r$.
+
+In case 2 handle $r$ first. It lies in $H$ since
+$(p+q)\cdot r=2c^2-1-c<1-c$. By \eqref{eq:outside} and
+$r\cdot p>-c$ its only neighbour in $H$ is $q$. No points
+$x\ne q$ of $Y$ projecting into $J$ can approach $q$.
+Indeed, any limit of $(x-q)/|x-q|$ is orthogonal to $q$ and
+has nonnegative inner product with both $p,r$, hence is orthogonal
+to both and belongs to $P$. The limiting unit direction is in
+$J\cap V^*$, contrary to \eqref{eq:quarters}. Thus
+$\{x\in M\setminus\{q\}:\proj x\in J\}$ is compact, contains $r$,
+and for large $j$ misses $B$. It is independent. Enlarge it slightly
+to a compact independent neighbourhood avoiding $q$ and remove
+the relative interior of that neighbourhood from $M$.
+
+In either case the remaining compact set contains $q$.
+Its points projecting into $I$ include $q$ and form an independent
+compact set, since $I$ misses $V$ and the other zero-projection
+neighbours of $q$ are absent. Enlarge and remove its interior in
+the same way. Intersect what remains with the inverse images of
+the unused closed quadrants. This gives in all four compact
+independent sets covering $M$. Such enlargements are possible
+because compact independent sets have diameter strictly below $D$.
+
+Slightly enlarge all four sets once more, preserving compactness
+and independence. Let $U$ be the union of their interiors, so
+$M\subset U$. Take $Q\cup(F\setminus U)$ for the fifth piece.
+An edge between its two constituents would put a point of
+$F\setminus U$ in $B\subset U$. An edge inside $F\setminus U$
+would have both ends in $H\setminus U\subset Q$. Both are
+impossible. These five compact sets cover $Y$.
+\end{proof}
+
+\subsection{Balance at an endpoint}
+
+\begin{lemma}\label{lem:balance}
+If $b(Y)>5$ then for every $q\in Y$,
+\[
+ -cq\in\conv N(q).
+\]
+\end{lemma}
+
+\begin{proof}
+We first show that $\conv Y$ contains the closed ball of radius
+$c$ about the origin, extending \cite[Theorem~V]{SagerEdge}.
+Otherwise separation gives a unit vector $v$ with $v\cdot x>-c$
+for all $x\in Y$. Let $p\in Y$ be farthest from $v$ in angular
+distance, say at distance $\alpha\in(0,\theta)$. Extend the short
+arc from $p$ through $v$ to a point $q$ at angular distance $\theta$
+from $p$. The angular distance of $q$ to any $x\in Y$ is at most
+$(\theta-\alpha)+\alpha=\theta$. Equality forces $v$ to lie on the
+unique shortest arc from $q$ to $x$, hence $x=p$. In $Y\cup\{q\}$
+the sole neighbour of $q$ is $p$. If a triangle as in
+Proposition~\ref{prop:triangle} occurs, apply that proposition.
+Otherwise Lemma~\ref{lem:edge}(1) applies with an empty set of
+directions. Either conclusion contradicts $b(Y)>5$.
+For $q\in Y$ we now have $-cq\in\conv Y$, and all positive terms
+in a convex representation lie on the supporting plane
+$q\cdot x=-c$. \end{proof}
+
+\section{A point of accumulation forces a partition}\label{sec:infinite}
+
+Assume towards a contradiction that $Y$ is infinite and $b(Y)>5$.
+We first show that every nonisolated point $q$ has exactly two
+neighbours, and these have the form
+\begin{equation}\label{eq:two}
+ N(q)=\{p,r\},\qquad p+r=-2cq.
+\end{equation}
+Choose $x_j\in Y\setminus\{q\}$ approaching $q$. After passing
+to a subsequence, $(x_j-q)/|x_j-q|$ has a unit limit $h\perp q$.
+For every $y\in N(q)$ we have $(x_j-q)\cdot y\ge0$, so $h\cdot y\ge0$.
+Lemma~\ref{lem:balance} gives $p\in N(q)$ with $h\cdot p=0$.
+In the plane $P=\{p,q\}^\perp$, the projected neighbours of $q$
+lie in the closed half-plane $h\cdot z\ge0$. Lemma~\ref{lem:edge}(1)
+would apply unless a second neighbour has zero projection. The only
+possibility is $r=-2cq-p$. Since
+\[
+ 2c^2-1=r\cdot p\ge-c,
+\]
+we have $c\ge1/2$. Equality would give a triangle covered by
+Proposition~\ref{prop:triangle}. Thus $c>1/2$, and any third
+neighbour would give Lemma~\ref{lem:edge}(2).
+This proves \eqref{eq:two}.
+
+Here is a restriction on consecutive pairs of the form
+\eqref{eq:two} that will be useful. For $1/2<c\le2/3$ we have
+$2\pi/3<\theta<3\pi/4$. If $p\sim q$ and both
+\[
+ r=-2cq-p,\qquad s=-2cp-q
+\]
+belong to $Y$, then neither $-2cr-q$ nor $-2cs-p$ belongs to $Y$.
+Indeed on the great circle with $q,p$ at angles $0,\theta$,
+the points $r,s,-2cr-q$ are at $-\theta,2\theta,-2\theta$,
+respectively, by $2\cos\theta=-2c$. The angular distance of the
+last two is $4\theta-2\pi\in(\theta,\pi)$, which is impossible.
+Exchanging $p$ and $q$ proves the other exclusion.
+
+For any sequence $q_j\to q$ in $Y$ with $q$ nonisolated, there
+are neighbours of $q_j$ converging to $p$ and neighbours converging
+to $r$ in \eqref{eq:two}. Indeed all cluster points of neighbours
+lie in $\{p,r\}$. If a fixed neighbourhood of $p$ were missed
+along a subsequence, every neighbour would converge uniformly to
+$r$, forcing $-cq=r$ by balance, an impossibility. The same
+argument works for $r$. If both $p,r$ were isolated, we would
+eventually have $N(q_j)=\{p,r\}$. Balance would give
+$-cq_j=(p+r)/2$, since the two neighbours are equidistant from
+$-cq_j$ and their segment contains it. Taking $q_j\ne q$ gives
+a contradiction.
+
+By compactness $Y$ has a nonisolated point $q$. We may therefore
+choose a nonisolated neighbour $p$. By \eqref{eq:two} and the
+great-circle restriction, their other neighbours $r,s$ must be
+isolated. Take $q_j\ne q$ approaching $q$ and neighbours $p_j$
+approaching $p$. Eventually $q_j\sim r$ and $p_j\sim s$ by the
+preceding continuity argument. Put $u=q_j-q$, $v=p_j-p$.
+We have $u\cdot r=v\cdot s=0$. Using $2u\cdot q=-|u|^2$ and
+$2v\cdot p=-|v|^2$ gives $u\cdot p=c|u|^2$ and $v\cdot q=c|v|^2$.
+Thus
+\[
+ 0=q_j\cdot p_j+c
+   =c(|u|^2+|v|^2)+u\cdot v
+   \ge(c-1/2)(|u|^2+|v|^2)>0,
+\]
+a contradiction. This proves the infinite-set assertion.
+
+\section{Uniform contraction}\label{sec:uniform}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+The lifting argument in Section~1, the estimates of
+Section~\ref{sec:ends} and the infinite-set proof above give the
+required strict inequality for each compact $Y$ individually.
+We pass to a uniform bound in two steps.
+
+First, if $D\le1/2$, fix $e\in Y$. For $x\in Y$ the coordinate
+$e\cdot x=1-|x-e|^2/2$ has oscillation at most $D^2/2$.
+Project onto $e^\perp$ and apply Lemma~\ref{lem:3d} after division
+by $D$. The four inverse images have diameter at most
+\[
+ D\sqrt{0.96375^2+D^2/4}\le D\sqrt{0.96375^2+1/16}<D .
+\]
+
+For $D\ge1/2$, the family of compact subsets of $\Sph$ of such
+diameters is compact in the Hausdorff metric. Indeed finite nets
+of $\Sph$ yield finite nets of compact sets by taking all nonempty
+subsets of a net. Completeness follows by taking the set of
+subsequential limits of points along a Hausdorff Cauchy sequence.
+Diameter is continuous in this metric. Apply the following argument
+first to this family with five parts, then to its closed subfamily
+$D\le\sqrt2$ with four parts. If there were no uniform contraction,
+a sequence of sets admitting no cover with factor $1-1/n$ would
+have a subsequence converging to a set $Y$ in the same family.
+Cover $Y$ by the prescribed number of compact sets with maximum
+diameter $d<\diam Y$. Their closed $\varepsilon$-neighbourhoods,
+with $d+2\varepsilon<\diam Y$, cover each sufficiently late set in
+the subsequence, with diameter bound below $1-1/n$ times that
+set's diameter. This contradiction proves uniformity.
+
+Take the maximum of the three factors. For an arbitrary $X$, apply
+the result to its closure, which has the same diameter. Intersecting
+the covering sets with $X$, assigning each point to the first set
+containing it and dropping empty parts gives the required partition.
+\end{proof}
+
+\appendix
+\section{A diametral triangle at 120 degrees}\label{sec:triangle}
+
+We prove Proposition~\ref{prop:triangle}. If the three vertices
+$p_0,p_1,p_2$ are pairwise adjacent, $|p_0+p_1+p_2|^2=0$.
+Thus they lie on a great circle and support the unit ball as a
+smallest enclosing ball, since the mean squared distance from
+any centre $z$ to the three points is $1+|z|^2$.
+This explains the inclusion in the three-contact setting of
+\cite{SagerClosed}. Here the assumption that all points are on the
+sphere gives particularly simple coordinates.
+
+Let $b_x$ be the projection of $x$ onto the plane orthogonal to
+the three vertices and set
+$a_i(x)=(1+2p_i\cdot x)/3$ for $i=0,1,2$. These numbers are
+nonnegative and sum to one. Comparing inner products with the
+vertices gives $x=\sum_i a_i(x)p_i+b_x$, and hence
+\begin{equation}\label{eq:triangle}
+ \begin{aligned}
+ H(x,y)&:=x\cdot y+1/2=\tfrac32 a(x)\cdot a(y)+b_x\cdot b_y,\\
+ |b_x|^2&=\tfrac32(1-|a(x)|^2).
+ \end{aligned}
+\end{equation}
+Only the vertices have $b_x=0$. Each nonvertex has at least two
+positive coordinates, so adjacent nonvertices have transverse
+directions separated by more than $90^\circ$.
+
+\subsection{A nonisolated vertex with an extra neighbour}
+
+Suppose first that $p_0$ is nonisolated and adjacent to a nonvertex.
+Let $L$ be the set of limits of $b_x/|b_x|$ for nonvertices tending
+to $p_0$, a nonempty compact subset of the unit circle. Since
+$a_1(x)+a_2(x)=|x-p_0|^2/3$, we have
+$x-p_0=b_x+O(|x-p_0|^2)$. As $(x-p_0)\cdot z\ge0$ for $z\in N(p_0)$,
+each direction in $L$ has nonnegative inner product with each
+defined direction of $b_z$ for $z\in N(p_0)$.
+
+Such a $z$ exists by hypothesis, so $L$ lies in a closed semicircle.
+Take its maximum angle in that semicircle as the new zero, so that
+$0^\circ\in L\subset[-180^\circ,0^\circ]$. Of the four consecutive
+closed quadrants centred at $180^\circ,90^\circ,0^\circ,-90^\circ$,
+the first misses all nonvertex neighbour directions of $p_0$,
+and the second misses $L$. Denote them by $D_1,\ldots,D_4$.
+
+The closure $C_2$ of the nonvertices in the second quadrant excludes
+$p_0$, the only common neighbour of $p_1,p_2$ by \eqref{eq:triangle}.
+Choose $\varepsilon>0$ such that
+$\max(H(x,p_1),H(x,p_2))\ge2\varepsilon$ throughout $C_2$.
+Take closed $\rho$-neighbourhoods $V_1,V_2$ of $p_1,p_2$ in $Y$,
+with $0<\rho<\min(1/4,\varepsilon)$. On the compact set
+\[
+ C_1=\{x\in Y:b_x\in D_1,\ |x-p_1|,|x-p_2|\ge\rho\}
+\]
+the function $H(x,p_0)$ is strictly positive. Choose a closed
+neighbourhood $V_0$ of $p_0$ of radius less than both $1/4$ and
+the minimum of this function there. Remove the three corresponding
+open neighbourhoods from $Y$ and let $K_j$ be the compact set of
+remaining points projecting into $D_j$. The five sets
+\[
+ \begin{gathered}
+ V_0\cup K_1,\qquad
+ V_1\cup\{x\in K_2:H(x,p_1)\ge2\varepsilon\},\\
+ V_2\cup\{x\in K_2:H(x,p_2)\ge2\varepsilon\},\qquad K_3,\qquad K_4
+ \end{gathered}
+\]
+cover $Y$. Each is independent by the quadrant property and the
+chosen radii, since varying one unit vector by distance $\rho$
+changes the inner product by at most $\rho$.
+
+\subsection{Isolated vertices}
+
+Suppose all three vertices are isolated. On the compact set
+$K=Y\setminus\{p_0,p_1,p_2\}$ the transverse directions are
+continuous. Hence some $\gamma>0$ makes every transverse sector of
+width at most $90^\circ+\gamma$ independent on $K$, by compactness
+of the set of its edges. We may take $\gamma<10^\circ$.
+If $K\cap N(p_0)$ is nonempty, choose $z$ in it maximising
+$|b_z|/a_2(z)$ and take the direction of $b_z$ as the angular
+origin. The denominator is positive since $a_0(z)=0$.
+Otherwise use any origin. Cover $K$ by the four closed sectors
+with intervals, in degrees,
+\[
+ [\gamma,90],\qquad[90,180],\qquad[180,270],\qquad[270,360+\gamma].
+\]
+Write $K_0,K_1,K_2,K_3$ for the corresponding compact sets.
+
+The vertices $p_0,p_1$ are to join $K_0,K_1$, respectively.
+Move $X=K_0\cap N(p_0)$ and $Z=K_1\cap N(p_1)$ to the fifth set,
+together with $p_2$. Both $X$ and $Z$ have positive $a_2$.
+If $x\in X,y\in Z$ were adjacent, \eqref{eq:triangle} would give
+\[
+ \frac{b_x}{a_2(x)}\cdot\frac{-b_y}{a_2(y)}=\frac32,\qquad
+ \frac{b_z}{a_2(z)}\cdot\frac{-b_y}{a_2(y)}\le\frac32 .
+\]
+But $-b_y$ has angle in $[-90,0]$ while $b_x$ has angle in
+$[\gamma,90]$. Its angle with $b_z$ is strictly smaller than
+its acute angle with $b_x$. By the maximising property of $z$
+the second dot product must be larger than the first.
+Thus the fifth set is compact and independent. Enlarge it slightly
+to a compact independent neighbourhood avoiding the other two vertices and remove its interior
+from $K_0,K_1$. We can now add $p_0,p_1$ as planned.
+
+If exactly two vertices $p_0,p_1$ are isolated and $p_2$ has no
+extra neighbour, take an open neighbourhood of $p_2$ whose closure
+misses $p_0,p_1$ and has no edge to $Y\setminus\{p_0,p_1\}$,
+by compactness of the latter set. Remove this neighbourhood and
+restore $p_2$ alone, so the three vertices are now isolated. The
+preceding cover extends by adding the closed neighbourhood to the
+fifth set, which contains neither $p_0$ nor $p_1$.
+
+In all remaining cases at least two vertices are nonisolated and
+have no extra neighbours. Relabel them $p_0,p_1$.
+
+\subsection{Rotating the colour classes near two vertices}
+
+\begin{lemma}\label{lem:chain}
+Suppose that $p_0,p_1,p_2$ form a triangle of edges in $Y$ and that
+\[
+ N(p_0)=\{p_1,p_2\},\qquad N(p_1)=\{p_0,p_2\}.
+\]
+Then $Y$ admits a cover by five compact sets of smaller diameter.
+\end{lemma}
+
+\begin{proof}
+We adapt the chain argument of \cite[Section~2]{SagerClosed}.
+Let $Q=\pi/2$ denote a quarter turn. Write $\rho(x)=\|b_x\|$
+and, when $\rho(x)>0$, let $\theta(x)$ be the argument of $b_x$ in the
+transverse plane, modulo $4Q$. Only the three vertices have $\rho=0$.
+Any two nonvertices have a positive coordinate $a_i$ in common, since
+each has at least two positive coordinates. By \eqref{eq:triangle},
+adjacent nonvertices therefore have angular distance greater than $Q$.
+
+\smallskip\noindent
+\emph{Separating the scales.}
+Put $B_i=\{x\in Y:\|x-p_i\|\le 1/20\}$ and $B=B_0\cup B_1$.
+The three balls in $Y$ are disjoint. On $B_i$ we have
+$\tau_i=1-a_i(x)=\|x-p_i\|^2/3$ and
+\begin{equation}\label{eq:chainball}
+ a_i(x)\ge 0.99,\qquad \rho(x)\le 1/20,\qquad
+ \rho(x)^2\ge 3\tau_i(1-\tau_i)\ge 2\tau_i,
+\end{equation}
+since the sum of squares of the other coordinates is at most $\tau_i^2$.
+
+Fix $d=Q/900$ and $M=1801\cdot900$. We choose thresholds
+$u_0>u_1>\cdots>u_{20M}=u>0$ and $\varepsilon>0$.
+Call a pair \emph{far} if $x\cdot y+1/2\le\varepsilon$.
+The choices will ensure that for any far pair $x,y$ the following hold.
+\begin{description}
+\item[(a)] If $x\in B$ and $\rho(x)\le u_0$, then $y\in B\cup B_2$.
+\item[(b)] If $x,y\in B$ and $\rho(x)\le u_{h+1}$, then $\rho(y)< u_h$
+for $0\le h<20M$.
+\item[(c)] The two points lie in no common $B_i$, and if
+$\rho(x),\rho(y)\ge u$, their angular distance exceeds $Q$.
+\end{description}
+Indeed, first require (a) for edges, with the relative interiors of the
+three balls on the right. Such a choice of $u_0$ follows by compactness,
+since a limit in $B$ with $\rho=0$ is $p_0$ or $p_1$ and has only
+vertices as neighbours. Take $u_0$ also smaller than $\rho$ everywhere
+outside those interiors. The same limit argument gives (b) for edges
+by choosing $u_{h+1}$ after $u_h$. Now the sets of pairs excluded by
+these requirements and by (c) are finitely many compact sets containing
+no edge. Thus all requirements hold for small enough $\varepsilon>0$,
+which we take at most $u^2\sin d$.
+
+\smallskip\noindent
+\emph{The rotation.}
+Reserve the fifth colour for $B_2$. Outside all three balls and on
+$B\cap\{\rho\ge u_0\}$ use the quadrants starting at an angle $\alpha$,
+giving colour $j$ to $[\alpha+jQ,\alpha+(j+1)Q]$ for $0\le j\le3$.
+As $\rho$ decreases in $B$ we vary a parameter
+$\alpha\le\beta\le\alpha+2Q$. The following table gives the arcs for
+colours $0,1$. Translate both columns by $2Q$ for colours $2,3$.
+\[
+\begin{array}{c|cc}
+ &0&1\\ \hline
+ B_0&[\alpha,\beta]&[\beta,\alpha+2Q]\\
+ B_1&[\beta-Q,\alpha+Q]&[\alpha+Q,\beta+Q]
+\end{array}
+\]
+Omit singleton arcs and choose any available colour at shared endpoints.
+Each row covers the circle. The arc below $[v,w]$ is
+$[w-Q,v+Q]$, so equal colours in different rows imply angular distance
+at most $Q$. Initially $\beta=\alpha+Q$ gives the quadrants. At either
+extreme value of $\beta$ the two rows use disjoint pairs of colours.
+Our aim is to reach such a value by $\rho=u$, so that for $\rho<u$,
+including the vertices, we can use one remaining colour per row.
+
+Group the $20M$ successive threshold intervals into $M$ shells of
+twenty intervals each, proceeding inwards. Within a shell relabel
+its thresholds in \emph{increasing} order $t_0<\cdots<t_{20}$.
+The shell consists of the points in $B$ with $t_0\le\rho\le t_{20}$.
+We either keep $\beta$ fixed or change it by $d$ or $-d$ from the
+outer to the inner boundary. Write $\psi,\psi+d$ for the two values in
+increasing order. Call the step positive if the new value is $\psi+d$
+and negative otherwise.
+
+A point in the shell is \emph{critical} if
+\[
+ \theta(x)\in[\psi+iQ,\psi+iQ+d]\pmod{2Q}
+ \qquad (x\in B_i,\ i=0,1).
+\]
+Let $\sigma=1$ for a positive step and $\sigma=-1$ for a negative step.
+On the critical points draw an arrow $z\to z'$ if they are far and
+\[
+ \sigma\bigl(\theta(z)-\theta(z')\bigr)\in(Q,Q+d]\pmod{4Q}.
+\]
+If a far pair has the same colour with $z$ using the new table and
+$z'$ the old, then both are critical and $z\to z'$. Indeed, by (c)
+they lie in different rows and a single table cannot give them the
+same colour. In a positive step only the upper arc expands for colour
+$0$. Hence for that colour $z$ must be in the new upper arc and
+$z'$ in the old lower arc. In the displayed
+representatives their difference lies in $[-Q,Q+d]$, so it exceeds
+$Q$, forcing both arguments within $d$ of the moving endpoints.
+For colour $1$ the lower arc expands and the same bounds follow with
+the rows exchanged. Translation handles the other colours, and reversing
+old and new gives the negative case.
+
+Call the step \emph{blocked} if a finite directed path runs from
+$\rho\le t_3$ to $\rho\ge t_{16}$. This test depends only on the shell,
+the sign and $\psi$ modulo $2Q$. For an unblocked step use the new
+table on all points with $\rho\le t_3$ and all critical points reachable
+from them, and the old table elsewhere. No arrow can go from a new
+point to an old one. Thus there is no monochromatic far pair, and
+all points with $\rho\ge t_{16}$ use the old table.
+
+These rules agree at common boundaries. By (b), a far pair in $B$
+straddling a shared threshold must lie within the two intervals
+immediately adjoining it, where the tables agree. At $u_0$ the same
+argument on the inner side gives the quadrant rule, and at $u$ the
+outer side uses disjoint palettes for the two rows once we have reached
+an extreme value. By (a), a far pair joining $B$ to the exterior of all
+three balls uses quadrants at both ends. Thus it suffices to find the
+required sequence of unblocked steps.
+
+\smallskip\noindent
+\emph{Opposite obstructions.}
+We claim that if a positive step at $\psi$ and a negative step at
+$\psi'$ are both blocked in one shell, then the distance between
+$\psi$ and $\psi'$ modulo $2Q$ is less than $Q/3$.
+Suppose otherwise and take blocking paths
+$z_0,\ldots,z_N$ and $z'_0,\ldots,z'_{N'}$, respectively. Each path
+alternates between the two rows. Discard its first point if necessary
+to start in $B_0$. Put $s_n=\rho(z_n)$ and $s'_m=\rho(z'_m)$.
+By (b) both paths now start below $t_4$ and end at or above $t_{16}$.
+Indeed a link from at most $t_j$ ends below $t_{j+1}$, and a link from
+at least $t_j$ ends above $t_{j-1}$ whenever these thresholds exist.
+Thus on each path the first five values are below $t_9$ and the last
+four are at least $t_9$.
+
+The critical arcs and the arrow directions give, modulo $4Q$,
+\[
+ \theta(z_n)=\gamma-nQ+e_n,\qquad
+ \theta(z'_m)=\gamma'+mQ+e'_m,\qquad 0\le e_n,e'_m\le d,
+\]
+where $\gamma\equiv\psi$ and $\gamma'\equiv\psi'$ modulo $2Q$.
+Indeed, once the first arc is fixed, at each link the directed
+difference rules out the other possible arc a half-turn away.
+Set $D=\gamma-\gamma'$. Since $|\sin D|\ge 1/2$, and the cosine of
+the difference of the arguments is within $d<0.002$ of $\sin D$
+or $-\sin D$ according as $n+m\equiv1$ or $3\pmod4$, we can fix
+$q\in\{1,3\}$ such that
+\[
+ -b_{z_n}\cdot b_{z'_m}\ge 0.49s_ns'_m
+ \qquad(n+m\equiv q\pmod4).
+\]
+
+Let $L_n$ be the minimum of $s_{n-1},s_{n+1}$, taking only the
+existing neighbour at an endpoint, and define $L'_m$ similarly.
+For a path point $x\in B_i$ and either consecutive point $h$ we have
+\[
+ \tfrac32 a(x)\cdot a(h)
+ \le \varepsilon+\rho(x)\rho(h)\sin d
+ \le 2\rho(x)\rho(h)\sin d
+\]
+by \eqref{eq:triangle} and the arrow condition.
+As $a_{1-i}(h)\ge0.99$, this bounds $a_{1-i}(x)$ by
+$2\rho(x)\rho(h)\sin d$. Also $a_2(x)\le\rho(x)^2/2$ by
+\eqref{eq:chainball}. For $n+m\equiv q\pmod4$ the points lie in
+opposite rows, so the inner product bound on $Y$ gives
+\[
+ 0.49s_ns'_m
+ \le \tfrac32 a(z_n)\cdot a(z'_m)
+ \le 3\sin d\,(s_nL_n+s'_mL'_m)+\tfrac38 s_n^2(s'_m)^2.
+\]
+Consequently we have at least one of the inequalities
+\[
+ \mathrm{(I)}\quad 2s'_m\le L_n,\qquad
+ \mathrm{(II)}\quad 2s_n\le L'_m.
+\]
+Otherwise the upper bound would be less than $0.025s_ns'_m$, since
+$\sin d<0.002$ and $s_n,s'_m\le1/20$.
+
+Fix the first $n$ with $s_n\ge t_9$, so $n\ge5$.
+Among $m$ with $n+m\equiv q\pmod4$, the first satisfies $m\le3$,
+so (II) fails by $L'_m\le s'_{m+1}<t_9$. The last satisfies
+$m\ge N'-3$, so (I) fails by $L_n\le s_{n-1}<t_9\le s'_m$.
+Hence for some $m$ we have (I) at $(n,m)$ and (II) at $(n,m+4)$.
+Now (I) passes from $(n,m)$ to $(n-1,m+1)$, since (II) there would
+give $2s_{n-1}\le s'_m\le s_{n-1}/2$. Repeating twice gives (I)
+at $(n-3,m+3)$, whence $2s'_{m+3}\le s_{n-2}$. But (II) at
+$(n,m+4)$ gives $2s_n\le s'_{m+3}$. Thus
+$4s_n\le s_{n-2}<t_9\le s_n$, proving the claim.
+
+\smallskip\noindent
+\emph{Choosing the steps.}
+Restrict $\psi$ to multiples of $d$, giving $1800$ positions modulo
+$2Q$. Mark each shell by one position $\psi'$ where a negative step
+is blocked, or by a separate symbol if there is none. Some mark occurs
+at least $900$ times. Use $900$ shells with this mark in inward order,
+keeping the table fixed in every other shell.
+For the separate symbol take $\alpha=0$ and decrease $\beta$ from $Q$
+to $0$. For a mark $\psi'$ take $\alpha=\psi'+Q/3-Q$ and increase
+$\beta$ from $\psi'+Q/3$ to $\psi'+4Q/3$. Every such positive step
+starts at distance at least $Q/3$ from $\psi'$ modulo $2Q$, so the
+claim guarantees that it is unblocked. In either case we reach the
+desired extreme. No colour contains a far pair, so its closure has
+diameter at most $\sqrt{3-2\varepsilon}<\sqrt3$. These five closures
+give the required compact cover.
+\end{proof}
+
+\input{cover3d}
+
+\clearpage
+\section*{Disclosure}
+
+Siyuan Li set the research goals and the acceptance criteria.
+OpenAI Codex with GPT models developed the arguments, wrote the
+manuscript and verification code, and conducted the internal reviews.
+There has been no independent human verification. The
+three-dimensional appendix and its certificate are shared with the
+author's manuscript on approximate reflection symmetry in four
+dimensions.
+
+\begin{thebibliography}{9}
+
+\bibitem{Jensen}
+A.~Jensen,
+\emph{Self-polar polytopes},
+\href{https://arxiv.org/pdf/1902.00784v1}{arXiv:1902.00784v1} (2019).
+
+\bibitem{Kupavskii}
+A.~Kupavskii,
+\emph{Diameter graphs in $\R^4$},
+\href{https://arxiv.org/pdf/1306.3910v2}{arXiv:1306.3910v2} (2014).
+
+\bibitem{SagerRight}
+Sager611, \emph{Non-obtuse sets: orthogonality colourings},
+\href{https://github.com/Sager611/riemann/blob/7d89de15eadea4cfb0a88fac1f34c129c05e8390/Borsuk/notes/p20_nonobtuse.md}{public research notes},
+29 November 2026, revision \texttt{7d89de1}.
+
+\bibitem{SagerEdge}
+Sager611, \emph{Edge-plane colouring of spherical diameter graphs},
+\href{https://github.com/Sager611/riemann/blob/7d89de15eadea4cfb0a88fac1f34c129c05e8390/Borsuk/agents/sph/notes/edgeplane.md}{public research notes},
+December 2026, revision \texttt{7d89de1}.
+
+\bibitem{SagerClosed}
+Sager611, \emph{Three contacts at $r=1/3$: every compact admissible set splits},
+\href{https://github.com/Sager611/riemann/blob/7d89de15eadea4cfb0a88fac1f34c129c05e8390/Borsuk/agents/borsukhalf4/CLOSED.md}{public research notes},
+December 2026, revision \texttt{7d89de1}.
+
+\bibitem{SagerReduction}
+Sager611, \emph{Three contacts at $r=1/3$: colouring a half circle, finite sets},
+\href{https://github.com/Sager611/riemann/blob/7d89de15eadea4cfb0a88fac1f34c129c05e8390/Borsuk/agents/borsukhalf4/REDUCTION.md}{public research notes},
+December 2026, revision \texttt{7d89de1}.
+
+\bibitem{HMS}
+T.~Hausel, E.~Makai, Jr., and A.~Sz\H{u}cs,
+\emph{Inscribing cubes and covering by rhombic dodecahedra via equivariant topology},
+\href{https://arxiv.org/pdf/math/9906066v2}{arXiv:math/9906066v2} (2000).
+
+\bibitem{Tolmachev}
+A.~Tolmachev,
+\emph{Partitioning three-dimensional sets into four parts of smaller diameter},
+preprint (2026),
+\href{https://github.com/Alexandr-Tolmachev/partitions_R3/blob/bf503caf23ca248227e66e0d4a67b6bfe7886595/paper.pdf}{revision \texttt{bf503ca}}.
+
+\bibitem{TPV}
+A.~D.~Tolmachev, D.~S.~Protasov, and V.~A.~Voronov,
+\emph{Coverings of planar and three-dimensional sets with subsets of smaller diameter},
+\href{https://arxiv.org/pdf/2210.12394v1}{arXiv:2210.12394v1} (2022).
+
+\end{thebibliography}
+
+\end{document}

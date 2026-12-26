@@ -1,0 +1,117 @@
+\section{A three-dimensional covering bound}\label{sec:3d}
+
+Tolmachev \cite[Theorem~1]{Tolmachev} reports the stronger upper bound
+$0.9348$ for the four-part diameter in dimension three. We give an
+independent proof of the estimate needed here, with a small integer
+certificate. As in \cite[Appendix~A]{Tolmachev}, we use diagonal cuts in addition to the coordinate cuts of the
+rhombic dodecahedron used in \cite[pp.~5--6, Fig.~16]{TPV}.
+
+\begin{lemma}\label{lem:3d}
+Every subset of $\R^3$ of diameter at most one can be covered by four
+compact convex sets, each of diameter less than
+$0.96375<\cos(15^\circ)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Placing the set.}
+Let $Y$ be the given set, assumed nonempty. We first recall the
+rhombic dodecahedron theorem \cite[Theorem~3]{HMS} and give a proof
+in the coordinates we need. For $v\in\R^3$ let $h(v)$ be the midpoint
+of the interval from $\inf_{y\in Y}v\cdot y$ to $\sup_{y\in Y}v\cdot y$.
+This is a continuous odd function. On oriented orthonormal frames
+$U=(u_1,u_2,u_3)$ put
+\[
+ m_{ij}=\tfrac12\bigl(h(u_i+u_j)+h(u_i-u_j)\bigr),\qquad
+ F_i=m_{ij}-m_{ik}\quad ((i,j,k)\ \text{cyclic}).
+\]
+At a zero of $F$ we may choose an origin $c$ with
+$c\cdot u_i=m_{ij}=m_{ik}$. Then
+$c\cdot(u_i\pm u_j)=m_{ij}\pm m_{ji}=h(u_i\pm u_j)$.
+Since each of these projections has width at most $\sqrt2$, the new
+coordinates satisfy $|x_i|+|x_j|\le 1/\sqrt2$ for every $i\ne j$.
+
+To see that $F$ has a zero, consider the group of 24 frame changes
+$u_i\mapsto s_i u_{\pi(i)}$ with $s_i=\pm1$ and
+$\prod_i s_i=\operatorname{sgn}\pi$. Under each change,
+$F_i\mapsto s_i(\operatorname{sgn}\pi) F_{\pi(i)}$. The same holds for
+$G_Q(U)_i=u_j^T Q u_k$ for any symmetric matrix $Q$.
+For $Q_0=\operatorname{diag}(1,2,3)$ the zeros of $G_{Q_0}$ form a
+single orbit of eigenframes. They are regular, since along $U\exp(tL)$
+with $L$ skew-symmetric the derivatives there are
+$(\lambda_j-\lambda_k)L_{jk}$, where $\lambda_i$ corresponds to $u_i$.
+
+If $F$ were nowhere zero, compactness would allow us to replace $h$
+on the sphere of radius $\sqrt2$ by a uniformly close odd polynomial
+and retain a nowhere-zero map $\widetilde F$ with the same symmetry
+(use Stone--Weierstrass and take the odd part).
+Consider
+\[
+ H(U,t,Q)=(1-t)G_{Q_0}(U)+t\widetilde F(U)+t(1-t)G_Q(U),
+ \qquad 0\le t\le1.
+\]
+For $0<t<1$ the derivative in $Q$ is onto, since we may prescribe the
+off-diagonal entries of $U^T Q U$. By Sard's theorem choose a regular
+value of the projection of the interior zero manifold onto the space
+of matrices $Q$. For this fixed $Q$ the derivative in $(U,t)$ is onto
+at interior zeros, as every variation in $Q$ can be cancelled to first
+order by a variation in $(U,t)$. At $t=0$ the frame derivative is onto
+at the zeros, and $t=1$ has none. The zero set for this $Q$ is thus a
+compact one-dimensional manifold with boundary the single orbit above.
+The free frame action gives a quotient manifold with just one boundary
+point, contradicting parity.
+
+\emph{Two containers.}
+Each coordinate has width at most one, so by reflecting axes we may
+also assume $x_i\le 1/2$ for all $i$. Dilate by $M=10^6$ and round
+outward to obtain
+\[
+ MY\subset P=\{x: |x_i|+|x_j|\le707108\ (i\ne j),\
+                         x_i\le500000\ (1\le i\le3)\}.
+\]
+Let $S$ consist of the three permutations of $w=(-1,1,-1)$.
+Up to permuting coordinates, $MY$ lies in one of
+\[
+ P_1=P\cap\{x:w\cdot x\le866026\},\qquad
+ P_2=P\cap\bigcap_{v\in S}\{x:-v\cdot x\le866026\}.
+\]
+Indeed, if no $v\in S$ gives the first cut, each $v\cdot x$ exceeds
+$866026$ somewhere on $MY$ and has oscillation at most
+$M\sqrt3<2\cdot866026$. This gives all three opposite cuts.
+
+\emph{Checking the covers.}
+The accompanying file \texttt{verify.py} contains a pair of tables
+$V,F$ for each container. Run it with Python~3. All checks use integers.
+Table $V$ lists distinct points of the container, indexed from zero,
+each with one or more colours in $\{A,B,C,D\}$. Take the convex hull
+of each colour class. All four contain the origin, so it suffices to
+cover the boundary.
+
+For every defining plane, table $F$ gives its outward normal $n$, a
+fan index $a$, and a cyclic list $L$ of distinct point indices on the
+plane. The program checks that consecutive points $p,q$ lie together
+on a second defining plane and that
+\[
+ \sum_{r\in L} n\cdot\bigl((q-p)\times(r-p)\bigr)
+\]
+has constant nonzero sign around the list, identifying indices with
+their points. Thus the points are noncollinear, so their plane cuts out a
+two-dimensional face. Each segment
+lies on a supporting line of that face. The centroid of the list is in the relative interior, and the sign
+test places it consistently to the left or right of each directed segment. Hence the list traverses the face boundary consistently,
+and exactly once since a second circuit would repeat a corner.
+
+For $a\ge0$ the program checks that point $a$ lies on the face and
+is part of a monochromatic triangle with each consecutive pair, giving a covering
+fan. For $a=-1$ it finds a triangulation by splitting the list at an
+intermediate index, requiring a common colour for the first, intermediate
+and last points, and recursing on the two sublists down to length two.
+Convexity ensures coverage even when some triangles degenerate.
+Thus every face is covered.
+
+The program checks all same-colour pairs. For $P_1$ and $P_2$ respectively
+the face counts are $16$ and $18$, and the maximum squared distances are
+$928433566353$ and $928808304603$, both below $963750^2$.
+Taking convex hulls preserves diameter by the triangle inequality for
+convex combinations. Undoing the dilation gives the claim, since
+$0.96375^2<(2+\sqrt3)/4=\cos^2(15^\circ)$.
+\end{proof}
