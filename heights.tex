@@ -1,0 +1,1857 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,enumitem}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={A height criterion for compact five-colourings of orthogonality graphs}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\spn}{span}
+
+\title{A height criterion for compact five-colourings\\of orthogonality graphs}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $V$ be a compact set of unit vectors in $\R^5$ with pairwise
+nonnegative inner products. If some positive linear height on $V$
+takes only finitely many values at endpoints of orthogonal pairs,
+then five compact sets suffice to cover $V$ with a strictly positive
+inner product bound within each set. In fact, local constancy at
+the ends of certain extremal pairs suffices. We prove a second
+criterion using three orthogonal supporting directions. A lift
+by one coordinate gives strict five-part partitions for certain
+sets in $\R^4$, including a class with diameter pairs joining
+different concentric spheres.
+\end{abstract}
+
+\section{The height criterion}\label{sec:height}
+
+\begin{theorem}\label{thm:height}
+Let $V\subset S^4\subset\R^5$ be compact, with $x\cdot z\ge0$ for
+all $x,z\in V$. Let $h$ be a unit vector with $h_x=h\cdot x>0$
+on $V$. Call an orthogonal pair in $V$ an edge, and let $F$ be
+the set of endpoints of all edges. Suppose that for every edge $xz$
+minimising $h_x^2+h_z^2$ among the edges, the height restricted
+to $F$ is locally constant at $x$ and at $z$.
+Then $V$ is the union of at most five compact sets, in
+each of which all inner products are strictly positive.
+In particular, it suffices that the height take finitely many
+values on $F$.
+\end{theorem}
+
+The endpoints of an edge are \emph{adjacent}. We write
+$N(x)=\{z\in V:x\cdot z=0\}$ for the neighbours of $x$.
+An \emph{independent} set contains no edge. A \emph{compact $k$-cover}
+is a cover by at most $k$ compact independent subsets. The sets may
+overlap.
+
+A compact cover gives a uniform positive lower bound on inner
+products within each set. Conversely, given such a bound, we may
+take closures. Even for a positive constant height, an ordinary
+graph colouring need not give this control. For instance, let $u$
+run over a unit circle in $h^\perp$ and take $(h+u)/\sqrt2$.
+Edges correspond to antipodal pairs on the circle. The graph is
+bipartite, but two compact independent sets covering the circle
+would be disjoint, as the antipode of any common point could go in
+neither set. This contradicts connectedness.
+
+For finite families the five-colour theorem is known
+\cite[Theorem~1]{Li}. At a single height the present result follows
+by projection from the spherical partition theorem in
+\cite[Theorem~2]{Li} or \cite[Theorem~1]{Chen}. Indeed, let $P$ be
+orthogonal projection onto $h^\perp$. Then
+\[
+ \tfrac12|Px-Pz|^2=1-x\cdot z-\tfrac12(h_x-h_z)^2.
+\]
+On one level, $P$ maps the family to a sphere in four-space and
+orthogonal pairs to pairs at distance $\sqrt2$. Across distinct
+levels an orthogonal pair projects to a shorter chord. A cover
+excluding only the longest chords need no longer exclude all edges.
+
+There is another route to some of the finite-level cases.
+Let $E_2$ be the closure of the points having at least two neighbours.
+By \cite[Theorem~25]{Kolpakov}, a compact $5$-cover of $E_2$ suffices
+if $F$ lies on finitely many levels. Indeed, take threshold $\sqrt2$
+and $s=p=1$ in that theorem, with $E_2$ as the closed subset. The
+neighbours of points outside $E_2$ lie in a finite union of spheres
+of dimension at most three, so the parameter count there is at
+most three. Here we do not assume a cover of $E_2$.
+
+The proof builds on the minimum-edge and planar projection arguments
+of \cite{Li,SagerRight,SagerEdge}. For a comparison of two alternating
+paths of near-edges in the cospherical setting, see
+\cite[Sections~6.5--6.6]{Chen}. Our local recolouring argument still
+allows several neighbours at one endpoint. We use four consecutive quadrants
+to control where these extra neighbours can occur. Appendix~\ref{app:triple}
+also proves a height-free result for three orthogonal supporting
+directions, building on the finite case \cite[Lemma~3]{Li} and the
+three-contact arguments of \cite{SagerReduction,SagerClosed}.
+
+Section~\ref{sec:levels} gives a uniform bound for a fixed number
+of levels away from zero and an example with edges between two
+levels. Section~\ref{sec:lift} gives a sufficient condition for
+Borsuk partitions in four dimensions. The general four-dimensional
+problem remains open.
+
+\paragraph{Proof strategy.}
+We argue by contradiction. A minimising edge determines a plane
+of projection. A local recolouring in Appendix~\ref{app:planar}
+forces the neighbours of either endpoint to project to zero.
+Section~\ref{sec:four} applies this fact to a second minimising edge
+to exclude it from the middle of a path through four consecutive
+quadrants. This restriction lets us construct two infinite paths
+turning in opposite directions and approaching the \emph{same} pole
+on alternate steps (Section~\ref{sec:chains}). Comparing their
+projection lengths in
+Section~\ref{sec:phases} will force their limiting angles to agree
+after the quarter turns are removed.
+
+\subsection{Reduction to the endpoints}
+
+The edge relation is compact in $V^2$, so its projection $F$ is
+compact. If $F$ is empty then $V$ is independent. Otherwise, any
+compact $5$-cover of $F$ extends to one of $V$. Indeed, each
+nonempty compact independent set has a positive minimum inner
+product on its square. Thus it has a relatively open neighbourhood
+in $V$ with independent closure, by uniform continuity. The
+complement of the union of these neighbourhoods is compact and
+has no neighbour in $V$, so we can add it to any one of the closures.
+
+Henceforth replace $V$ by $F$, keeping the name $V$. This preserves
+all edges and makes the local constancy hypothesis relative to $V$.
+Suppose $V$ has no compact $5$-cover. Then $V$ has no three mutually
+orthogonal points. Indeed, the three points themselves would satisfy
+the hypotheses of Theorem~\ref{thm:triple} in Appendix~\ref{app:triple},
+since each has nonnegative inner product with all of $V$.
+
+\subsection{Coordinates at a minimising edge}
+
+By compactness we can choose an edge $pq$ attaining
+\[
+ s=\min_{x\in V,\,z\in N(x)}(h_x^2+h_z^2).
+\]
+Put $a=h_p$, $b=h_q$. Bessel's inequality gives $s\le1$.
+If $s=1$, then on every edge $xz$ we have $h=h_x x+h_z z$.
+The projections of $x,z$ onto $h^\perp$ are nonzero, since
+$0<h_x,h_z<1$, and point in opposite directions. Identify $h^\perp$
+isometrically with the hyperplane in $\R^5$ of coordinate sum zero.
+For each coordinate take the closed set where that coordinate of
+the projection is maximal. A vector and its negative can share a
+maximal coordinate only if all coordinates are equal, which here
+would make the vector zero. We obtain a compact $5$-cover.
+
+Thus $\lambda=\sqrt{1-s}>0$. Take $r$ so that $p,q,r$ are
+orthonormal and write
+\begin{equation}\label{eq:coordinates}
+ \begin{aligned}
+ h&=ap+bq+\lambda r, & L&=\spn\{p,q,r\}^{\perp},\\
+ x&=P_xp+Q_xq+R_xr+\pi_x, & \pi_x&\in L,\qquad t_x=|\pi_x|.
+ \end{aligned}
+\end{equation}
+Here $P_x,Q_x\ge0$ and $P_x+Q_x>0$, since a common neighbour
+of $p,q$ would give an orthogonal triple. If $x\in N(q)$, the
+minimality of $pq$ and positivity of heights give $h_x\ge a$.
+Consequently,
+\begin{equation}\label{eq:neighbour}
+ \begin{aligned}
+ x\in N(q)\setminus\{p\}&\quad\Longrightarrow\quad
+    P_x>0,\quad \lambda R_x\ge a(1-P_x)>0,\\
+ x\in N(p)\setminus\{q\}&\quad\Longrightarrow\quad
+    Q_x>0,\quad \lambda R_x\ge b(1-Q_x)>0.
+ \end{aligned}
+\end{equation}
+Local constancy gives, for $z$ sufficiently close to $q$ in $V$,
+\begin{equation}\label{eq:local}
+          \lambda R_z=b(1-Q_z)-aP_z\ge -aP_z .
+\end{equation}
+The corresponding bound near $p$ follows by interchanging the ends.
+
+Set $E=\{x\in V:R_x<0\}$ and $H=V\setminus E$. An edge $xz$
+in $E$ would give, with $g=ap+bq$,
+\[
+   s\le h_x^2+h_z^2 < (g\cdot x)^2+(g\cdot z)^2\le |g|^2=s,
+\]
+since $g\cdot x>h_x>0$ and likewise for $z$. Thus $E$ is
+independent. If $H$ had a compact $4$-cover, we could enlarge
+its members to open neighbourhoods in $V$ with independent closures
+as above. The compact remainder would lie in $E$ and give the fifth
+set. Hence $H$ has no compact $4$-cover.
+
+In $H\setminus\{p,q\}$, two points with $\pi_x\cdot\pi_z\ge0$
+are independent. Indeed, orthogonality would force all four terms in
+\[
+     x\cdot z=P_xP_z+Q_xQ_z+R_xR_z+\pi_x\cdot\pi_z
+\]
+to vanish. One point would then be a neighbour of $p$ and the other
+a neighbour of $q$, contrary to $R_xR_z>0$ by
+\eqref{eq:neighbour}. This applies in particular to projections in
+one closed quadrant, with the origin included.
+
+\begin{lemma}\label{lem:planar}
+Let $V\subset S^4$ be compact with nonnegative inner products and
+no orthogonal triple. Let $h$ be a unit vector with $h_x>0$ on
+$V$ and let $pq$ minimise $h_p^2+h_q^2$ over the edges. Suppose
+that the height is locally constant on $V$ near each of $p,q$ and
+that $\lambda>0$ in \eqref{eq:coordinates}.
+If some $x\in N(q)$ has $t_x>0$, then $V$ has a compact $5$-cover.
+\end{lemma}
+
+Appendix~\ref{app:planar} proves the lemma. Applying it at both
+ends and using our assumption of no compact $5$-cover, we obtain
+\begin{equation}\label{eq:flat}
+      N(p)\cup N(q)\subset\spn\{p,q,h\}
+      \qquad\text{for every minimising edge }pq.
+\end{equation}
+
+\section{Four consecutive quadrants}\label{sec:four}
+
+Fix $pq$ and its coordinates for the rest of the proof.
+By \eqref{eq:flat}, $t_x>0$ implies $P_x,Q_x>0$, since a zero
+coordinate would put $x$ in $N(p)$ or $N(q)$.
+Thus in $H$ there is no edge between a point of zero projection
+and one of nonzero projection, since $P+Q>0$ throughout. On an
+edge in $H$ with both projections nonzero, the projections make
+a strictly obtuse angle or point in opposite directions.
+
+Orient $L$ and take the right angle as unit, so directions are
+given modulo $4$.
+For $\theta\in\R$ let $I_j$ denote the closed quadrant with
+directions in $[\theta+j,\theta+j+1]$, indexed modulo $4$.
+All four quadrants contain the origin.
+
+\begin{lemma}\label{lem:four}
+Suppose $y,x,z,w\in H$ have nonzero projections in four consecutive
+quadrants, in either cyclic order, and $yx,xz,zw$ are edges.
+Then $xz$ is not a minimising edge.
+\end{lemma}
+
+\begin{proof}
+Reverse the orientation if necessary and reset $\theta$ so that
+the quadrants occur in order from $I_0$ to $I_3$. Lift the four arguments to
+$\theta+j+d_j$, where $0\le d_j\le1$. Each successive difference
+lies in $[0,2]$ and exceeds $1$, so
+$d_0<d_1<d_2<d_3$. Each individual increase in $d_j$ is strictly
+less than $1$. The three successive turns therefore lie in $(1,2)$,
+while the total turn lies in $(3,4]$. In particular $y\ne z$ and
+$w\ne x$, and with $[v,v']$ denoting the oriented determinant in $L$,
+\begin{equation}\label{eq:turnsigns}
+ [\pi_x,\pi_z]>0,\quad [\pi_x,\pi_y]<0,\quad
+ [\pi_w,\pi_z]<0,\quad [\pi_y,\pi_w]\le0.
+\end{equation}
+
+Suppose $xz$ is minimising. Write $h=A x+B z+\lambda u$,
+where $A=h_x$, $B=h_z$ and $u$ is a unit vector orthogonal to
+$x,z$. Here $\lambda$ is unchanged since $A^2+B^2=s$.
+By \eqref{eq:flat} for $xz$, both $y$ and $w$ belong to
+$\spn\{x,z,u\}$. By \eqref{eq:neighbour} at this edge,
+$C=(y\cdot u)/\lambda$ and $D=(w\cdot u)/\lambda$ are positive.
+Projecting onto the \emph{original} plane $L$, where $h$ projects
+to zero, gives
+\[
+ \pi_y=-AC\pi_x+(y\cdot z-BC)\pi_z,\qquad
+ \pi_w=(w\cdot x-AD)\pi_x-BD\pi_z .
+\]
+Both coefficients in parentheses are negative by
+\eqref{eq:turnsigns}. Since there is no orthogonal triple,
+$y\cdot z,w\cdot x>0$. The two coefficients therefore have
+product strictly less than $ABCD$. The determinant of the
+coefficient matrix is positive, giving $[\pi_y,\pi_w]>0$
+in contradiction to \eqref{eq:turnsigns}.
+\end{proof}
+
+\section{Two chains on the same side}\label{sec:chains}
+
+\subsection{Edges near zero projection}
+
+On an edge of $H$ with both projections zero, the nonnegative
+coordinate triples $(P,Q,R)$ have disjoint supports. At least one support
+is a singleton and $P+Q>0$, so one point is $p$ or $q$.
+Besides these two poles the possible endpoints are in
+\[
+              B_p=N(p)\setminus\{q\},\qquad
+              B_q=N(q)\setminus\{p\}.
+\]
+By \eqref{eq:flat} and \eqref{eq:neighbour}, points of $B_p$
+have the form $Qq+Rr$ with $Q,R>0$. They cannot accumulate at
+$q$, since near $q$ we would have
+\[
+           \lambda R=b(1-Q)=\frac{bR^2}{1+Q},
+\]
+which fails for small positive $R$. Hence $B_p$ is compact,
+and so is $B_q$ by symmetry. The four sets
+$\{p\},\{q\},B_p,B_q$ are pairwise disjoint.
+
+Give $x\in H$ the label $p$ if $P_x\ge Q_x$ and $q$ if
+$Q_x\ge P_x$, keeping both labels at equality. Choose pairwise
+disjoint closed neighbourhoods in $H$,
+\[
+       U_p,\quad U_q,\quad D_p,\quad D_q,
+\]
+of the four sets in the displayed order, using the empty set
+for an empty $B$. Take them small enough that their labels
+are uniquely $p,q,q,p$, respectively, that the height equals
+$a$ on $U_p$ and $b$ on $U_q$, and that $R$ is bounded away
+from zero on $D_p\cup D_q$. We say that a chain \emph{alternates
+on side $e$} if its points alternate between $U_e$ and $D_e$,
+where $e=p$ or $q$.
+
+Fix $\tau>0$ small enough that every edge in $H$ with
+$t_x,t_z\le\tau$ joins the relative interiors of one of the pairs
+\begin{equation}\label{eq:pairs}
+              (U_p,U_q),\qquad (U_p,D_p),\qquad (U_q,D_q).
+\end{equation}
+Otherwise a sequence of exceptional edges with both projection lengths
+tending to zero would have a convergent subsequence. Its limit
+would still be exceptional, since the allowed pairs of interiors
+form an open set, contradicting the classification at zero projection.
+Every edge joining the two pole neighbourhoods $U_p,U_q$ is minimising by constancy
+of the two heights. We also take $\tau$ small enough that points
+with $t\le\tau$ sharing a label have inner product bounded away
+from zero. In fact the labelled coordinate is at least
+$m=\frac12\min_H(P+Q)>0$, giving the bound $m^2-\tau^2$.
+
+\subsection{A marking lemma}
+
+The following argument also applies in Appendix~\ref{app:triple}.
+On a compact set $W$ with nonnegative inner products, use any
+plane projection of length $t$ and any four consecutive closed
+quadrants $I_j$. Give each point one or both of the labels $p,q$.
+Make a \emph{copy} for every combination of an allowed label and
+a quadrant containing the projection. In particular a point with
+$t=0$ occurs in all four quadrants. A copy in $I_j$ has target
+colour $j$. Its label gives two reserve colours, the even colours
+$0,2$ for $p$ and the odd colours $1,3$ for $q$. The two assignments
+may also be interchanged.
+
+\begin{lemma}\label{lem:marking}
+Suppose $W$ has no compact $4$-cover. Take $0<\eta<\epsilon<\tau$
+and say that two copies conflict if the underlying points have
+inner product at most $\eta$. Suppose that no conflict occurs
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+ \item between copies with the same label, both with $t\le\tau$,
+ \item between copies in the same quadrant when at least one
+       has $t\ge\epsilon$.
+\end{enumerate}
+Then there is a finite binary tree of copies whose root has
+$t<\epsilon$, whose leaves have $t\ge\tau$ and whose other
+vertices have $\epsilon\le t<\tau$. Every non-leaf in $I_j$
+has reserve colours $j-1,j+1$ modulo $4$. Its two children
+have these target colours and both conflict with it.
+\end{lemma}
+
+\begin{proof}
+Call copies with $t\ge\epsilon$ outer and the others inner.
+Initially mark all copies with $t\ge\tau$. A marked copy
+\emph{blocks} its target colour for every copy in conflict with it.
+In each subsequent round mark all remaining outer copies whose
+two reserve colours are both blocked by earlier marks.
+
+Take the union of the marks over all finite rounds. Each unmarked
+outer copy has a free reserve colour, since two blocking witnesses
+would both have appeared by some finite round. If every inner copy
+also had a free reserve colour, we could give all marked copies
+their targets and all others a free reserve colour. No two copies
+of the same colour would conflict. For two unmarked copies this
+follows from (i), for two marked copies from (ii), and for a mixed
+pair from the choice of the free colour. Closing each colour class
+of underlying points in $W$ preserves the lower bound $\eta>0$
+on inner products. This would give a compact $4$-cover.
+
+Thus some inner copy has both reserve colours blocked. Use it as
+root, taking a marked witness for each reserve colour as a child.
+Repeat for every mark after round zero, using witnesses from
+strictly earlier rounds. This gives a finite tree, allowing
+repetitions of a copy. Its leaves are initial marks. At a non-leaf
+the target cannot be a reserve colour, by (ii) applied to the
+corresponding witness. The reserve colours are therefore exactly
+the two adjacent indices.
+\end{proof}
+
+\subsection{Extracting the two chains}
+
+\begin{lemma}\label{lem:chains}
+For every $\theta\in\R$ there is a side $e\in\{p,q\}$ and,
+for each $\sigma\in\{+1,-1\}$, a chain $(x_n^\sigma)_{n\ge0}$
+in $H$ alternating on side $e$, with
+\begin{equation}\label{eq:chains}
+ \begin{aligned}
+ x_n^\sigma\cdot x_{n+1}^\sigma&=0,\qquad 0<t_{x_n^\sigma}\le\tau,\\
+ \arg\pi_{x_n^\sigma}&=\sigma n+c_n^\sigma\pmod4,\qquad
+                       c_n^\sigma\in[\theta,\theta+1].
+ \end{aligned}
+\end{equation}
+In both chains the even terms have label $q$ and the odd terms
+have label $p$.
+\end{lemma}
+
+\begin{proof}
+Use the quadrants starting at $\theta$, with even reserve colours
+for $p$ and odd ones for $q$. Fix $0<\epsilon<\tau$.
+We can take $0<\eta<\epsilon$ so that
+Lemma~\ref{lem:marking} applies to $W=H$. Indeed, (i) follows
+from the bound $m^2-\tau^2$. In (ii) the point with $t\ge\epsilon$
+has $P,Q>0$, the other has $P+Q>0$, and the projection term is
+nonnegative. Compactness gives a uniform positive bound.
+
+Decrease $\eta$ if necessary so that the following also hold.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+ \item A conflicting pair with both $t\le\tau$ belongs to one
+       of the pairs in \eqref{eq:pairs}, in either order.
+ \item For four copies with $\epsilon\le t\le\tau$ in consecutive
+       quadrants in either cyclic order, with successive conflicts,
+       the middle two cannot belong one to $U_p$ and one to $U_q$.
+\end{enumerate}
+For (a) use compactness and the interior condition in
+\eqref{eq:pairs}. A failure of (b) for arbitrarily small $\eta$
+would give, in the limit, three successive edges. The projections
+would remain nonzero by the fixed lower bound $\epsilon$, and
+the middle edge would be minimising since the pole neighbourhoods
+are closed. This contradicts Lemma~\ref{lem:four}.
+
+Take a tree as in Lemma~\ref{lem:marking} and let $\epsilon$
+decrease to zero, choosing $\eta$ anew each time. At every
+bounded depth the projection lengths tend uniformly to zero.
+Otherwise, passing to a subsequence of paths of a fixed finite
+length from the root, we would obtain a sequence of orthogonal
+steps from a point of zero projection to one of nonzero projection.
+This uses $\eta<\epsilon$ and contradicts the observation at the start of
+Section~\ref{sec:four}. In particular the minimum depth of the
+leaves tends to infinity.
+
+For small $\epsilon$ follow four steps of increasing quadrant
+index from the root. The copies at depths $1$ through $4$ are
+outer and precede the leaves. By (a) and (b), one of the copies
+at depths $2,3$ lies in $D_p$ or $D_q$. Choose such a copy in
+$D_e$. From this \emph{same copy} follow two paths to leaves,
+one always taking the child in the next quadrant and the other
+always taking the child in the previous quadrant. Both lengths
+tend to infinity.
+
+On each of these two paths $v_0,\ldots,v_l$ from the chosen copy
+to a leaf, the segment $v_0,\ldots,v_{l-2}$ alternates on side $e$.
+Indeed $v_0\in D_e$ forces $v_1\in U_e$ by (a).
+A move between pole neighbourhoods at $v_i,v_{i+1}$ with
+$1\le i\le l-3$ is excluded by (b) on $v_{i-1},\ldots,v_{i+2}$,
+all of which are outer and precede the leaf. This leaves only
+the claimed alternation by (a).
+
+Reverse both paths, naming their signs $\sigma$ by the new
+direction of travel. In each reversed path, numbered from $0$,
+choose the first index at least $3$ in quadrant $I_0$. This
+index belongs to $\{3,4,5,6\}$. Pass to a subsequence fixing both
+indices and the side $e$. By compactness and a diagonal extraction
+take limits at every fixed index of both reversed paths, including
+the prefixes before the chosen indices. Successive points are
+orthogonal in the limit. At index $0$ the initial marks give
+$t\ge\tau$ in the limit, so nonzero projection propagates along
+each entire limiting path.
+
+Start the two chains at the chosen indices. Their points have
+$t\le\tau$, and the closed neighbourhoods preserve alternation on
+the same side. The quadrants are closed and advance by $\sigma$
+at each step, giving \eqref{eq:chains}. At a non-leaf with even
+quadrant index the reserve colours are odd, so the label is $q$,
+and similarly an odd index gives $p$. These labels persist in
+the limit by the weak inequalities defining them.
+\end{proof}
+
+\section{Comparison of phases}\label{sec:phases}
+
+\subsection{Projection lengths along a chain}
+
+In \eqref{eq:chains} the angle between successive projections is
+$1+\sigma(c_{n+1}^\sigma-c_n^\sigma)\in[0,2]$ and exceeds $1$.
+Thus $c_n^+$ strictly increases and $c_n^-$ strictly decreases.
+Each sequence has a limit, which we call the \emph{phase} of
+the corresponding chain. Successive angles tend to a right angle.
+
+Write $(x_i)$ for either chain and $u_i=t_{x_i}$. We have
+$u_i\to0$. Otherwise a subsequence of consecutive pairs would
+converge to an edge whose first projection is nonzero. Its second
+projection would also be nonzero, and the limiting angle would be
+a right angle, which is impossible. In particular the terms in
+$U_e$ tend to $e$. Indeed, any limit of such terms and their
+successors is a zero-projection edge in $U_e\times D_e$, hence
+has first endpoint $e$ by the classification in
+Section~\ref{sec:chains}.
+
+Put $\ell(x)=\min(P_x,Q_x)$. Orthogonality and the angle limit give
+\[
+ P_{x_i}P_{x_{i+1}}+Q_{x_i}Q_{x_{i+1}}+R_{x_i}R_{x_{i+1}}
+       =-\pi_{x_i}\cdot\pi_{x_{i+1}}=o(u_i u_{i+1}).
+\]
+All three terms are nonnegative. The smaller coordinate of $x_i$
+among $P,Q$ corresponds to the labelled coordinate of $x_{i+1}$,
+which is at least $m$. Thus
+\begin{equation}\label{eq:minor}
+                    \ell(x_i)=o(u_i u_{i+1}).
+\end{equation}
+For the indices with $x_i\in U_e$ we also have
+\begin{equation}\label{eq:pole}
+             R_{x_i}=O(u_i^2),\qquad u_i=o(u_{i+1}).
+\end{equation}
+To see this for $e=p$, write $x=x_i$, $z=x_{i+1}\in D_p$.
+Local constancy yields
+\[
+ bQ_x+\lambda R_x=a(1-P_x)
+       =a\frac{Q_x^2+R_x^2+u_i^2}{1+P_x}.
+\]
+For $d=Q_x+R_x\to0$ this gives
+\[
+ \frac a2 u_i^2\le\max(b,\lambda)d,\qquad
+ \min(b,\lambda)d\le a(d^2+u_i^2).
+\]
+Absorbing the quadratic term shows that $d$ is bounded above and
+below by positive multiples of $u_i^2$. Both $Q_z$ and $R_z$ are
+bounded away from zero on $D_p$, so the preceding inner product
+estimate gives $d=o(u_i u_{i+1})$. This proves \eqref{eq:pole}.
+The case $e=q$ interchanges $p$ and $q$.
+
+\subsection{Opposite turns}
+
+\begin{lemma}\label{lem:crossing}
+Let $(u_i)_{i\ge0}$ and $(v_j)_{j\ge0}$ be positive sequences
+tending to zero. For every sufficiently large integer $k$ one
+can choose nonnegative indices $i,j$ with
+\[
+            i+j=k,\qquad u_i\ge v_{j+1},\qquad v_j>u_{i+1}.
+\]
+Both indices tend to infinity as $k\to\infty$.
+\end{lemma}
+
+\begin{proof}
+For $0\le n\le k+1$, the difference $u_n-v_{k+1-n}$ starts
+positive and ends negative for large $k$. Take $i$ just before
+its first strictly negative value and put $j=k-i$. This gives
+both inequalities. A bounded subsequence of $i$ would contradict
+$v_j>u_{i+1}$, and a bounded subsequence of $j$ would contradict
+$u_i\ge v_{j+1}$.
+\end{proof}
+
+Take a positive chain $(x_i)$ and a negative chain $(y_j)$ from
+Lemma~\ref{lem:chains} on the same side. Their starting angles
+$\theta$ may differ. Write $A,B$ for their phases and
+$u_i=t_{x_i}$, $v_j=t_{y_j}$. We claim that
+\begin{equation}\label{eq:phase}
+                             B-A\in 2\mathbb Z .
+\end{equation}
+Choose one of the two odd residue classes modulo $4$ so that
+\[
+  \cos\bigl((B-A-k)\pi/2\bigr)=-|\sin\bigl((B-A)\pi/2\bigr)|
+\]
+for $k$ in that class. Let $k$ tend to infinity through the class
+and take $i,j$ from Lemma~\ref{lem:crossing}. Their parities are
+opposite, so the labels differ. Since every coordinate is at most
+one, \eqref{eq:minor} gives
+\[
+ 0\le \frac{P_{x_i}P_{y_j}+Q_{x_i}Q_{y_j}}{u_i v_j}
+ \le \frac{\ell(x_i)}{u_i u_{i+1}}
+     +\frac{\ell(y_j)}{v_j v_{j+1}}\longrightarrow0 .
+\]
+Here the common side matters. Exactly one of $x_i,y_j$ is in
+$U_e$ and the other in $D_e$. When $x_i\in U_e$,
+\[
+ 0\le \frac{R_{x_i}R_{y_j}}{u_i v_j}
+       =O(u_i/v_j)=o(1),
+\]
+since $u_i/u_{i+1}\to0$ by \eqref{eq:pole} and $u_{i+1}<v_j$.
+When $y_j\in U_e$, the same bound follows from
+$v_j/v_{j+1}\to0$ and $v_{j+1}\le u_i$. By \eqref{eq:chains}
+the difference of projection arguments is $c_j^- - c_i^+ - k$
+modulo $4$. Hence
+\[
+       0\le \frac{x_i\cdot y_j}{u_i v_j}
+         \longrightarrow -|\sin\bigl((B-A)\pi/2\bigr)| .
+\]
+This proves \eqref{eq:phase}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:height}]
+For a fixed $\theta$, Lemma~\ref{lem:chains} gives two chains on
+the same side. Their phases lie in $[\theta,\theta+1]$ and agree
+by \eqref{eq:phase}. The common phase belongs to the \emph{open}
+interval $(\theta,\theta+1)$, since the positive chain excludes
+the left endpoint and the negative chain excludes the right.
+
+For two starting angles giving the same side, compare the positive
+chain for one with the negative chain for the other. By
+\eqref{eq:phase} that side contributes at most one phase modulo
+$2$. Thus a set of at most two points on the circle $\R/2\mathbb Z$
+would meet every open arc of length one. This is impossible, since
+the complement of such a set contains an open arc of length at
+least one. This proves
+the compact covering assertion. If the height takes finitely many
+values on the original endpoint set $F$, its continuity makes it
+locally constant there, proving the last assertion as well.
+\end{proof}
+
+\section{A uniform bound and a two-level example}\label{sec:levels}
+
+\begin{corollary}
+For each positive integer $k$ and $\delta>0$ there is an
+$\epsilon(k,\delta)>0$ with the following property. Suppose
+$V\subset S^4$ is compact with pairwise nonnegative inner products
+and some unit vector $h$ gives at most $k$ heights on $V$, all at
+least $\delta$. Then five compact sets suffice to cover $V$ with all
+inner products within each set at least $\epsilon(k,\delta)$.
+\end{corollary}
+
+\begin{proof}
+Otherwise take nonempty examples $V_n,h_n$ for which $1/n$ fails.
+Pass to a subsequence with $h_n\to h$ and $V_n\to V$ in Hausdorff
+distance. For the latter assertion, pass successively to subsequences
+meeting the same members of fixed finite covers of the sphere by
+balls of radius $1/j$, for $j=1,2,\ldots$. A diagonal subsequence
+converges to the set of its subsequential point limits.
+
+The inner product and height bounds pass to $V$. So does the number
+of heights, since $k+1$ distinct heights in the limit would remain
+distinct on nearby points for large $n$. Take a compact $5$-cover
+of $V$ by Theorem~\ref{thm:height}. Slight closed thickenings of
+its nonempty sets on the sphere retain a common positive lower bound
+on inner products within each set. They cover $V_n$ for large $n$,
+a contradiction.
+\end{proof}
+
+Five sets can be necessary already at a single height. Take the
+five coordinate vectors and $h=(1,1,1,1,1)/\sqrt5$.
+
+\subsection{Two interacting levels}
+
+Here is a different example. Each level needs three compact sets.
+No positive linear height has a lowest level meeting every edge,
+and there is no triple as in Theorem~\ref{thm:triple}.
+
+Write $\R^5=\R h\oplus A\oplus B$ orthogonally, where $h$ is a
+unit vector and $A,B$ are planes. Write $S(L)$ for the unit sphere
+in a subspace $L$. Let $e,f$ be an orthonormal basis of $B$,
+$C=A\oplus\R e$ and $\lambda=\sqrt{\cos(\pi/5)}$. Take a regular
+pentagon $a_0,\ldots,a_4$ in cyclic order in $S(A)$. Set
+\[
+\begin{aligned}
+ W&=S(B)\cup\{w\in S(h^\perp):|\operatorname{proj}_C w|\le\lambda\},\\
+ V_+&=\{(h+w)/\sqrt2:w\in W\},\\
+ u_j(t)&=\cos t\,a_j+\sin t\,e,\\
+ V_-&=\{(\lambda h+u_j(t))/\sqrt{1+\lambda^2}:
+               0\le j\le4,\ 0\le t\le\pi/4\}.
+\end{aligned}
+\]
+The upper level has just the antipodal edges in the parameter $w$.
+On the lower level,
+\[
+ u_i(s)\cdot u_j(t)\ge-\lambda^2\cos s\cos t+\sin s\sin t
+ \ge-\lambda^2,
+\]
+with equality throughout precisely when $s=t=0$ and the indices
+are two steps apart. These edges form a five-cycle. Across levels,
+$|w\cdot u_j(t)|\le1/\sqrt2<\lambda$ on the circle $S(B)$, and
+$|w\cdot u_j(t)|\le\lambda$ on the two caps since $u_j(t)\in C$.
+Thus all inner products in $V=V_+\cup V_-$ are nonnegative.
+The upper neighbours of the $j$th lower arc have parameters
+\[
+ K_j=\{-\lambda u_j(t)\pm\sqrt{1-\lambda^2}\,f:0\le t\le\pi/4\}.
+\]
+
+If a linear functional $H$ positive on $V$ met every edge at its
+minimum, then $(H(h)-|H(w)|)/\sqrt2$ would be constant on $W$.
+Some $w$ on the circle satisfies $H(w)=0$, and $W$ spans $h^\perp$.
+Thus $H$ would be a positive multiple of the given height, whose
+lowest level misses all upper edges. Next let a unit vector $bh+v$,
+$v\perp h$, have nonnegative inner products with $V$. Then
+$b\ge\sup_{w\in W}|v\cdot w|\ge\lambda|v|$. For the second inequality
+when $v\ne0$, extend $\lambda v/|v|$ to a point of the unit sphere
+by adding a multiple of $f$ with nonnegative inner product with $v$.
+The resulting point belongs to $W$. Hence
+$b^2\ge\lambda^2/(1+\lambda^2)>1/3$. Bessel's inequality at $h$
+rules out three orthonormal such vectors.
+
+In fact three compact sets cover the whole example. The circle and
+the five-cycle each require at least three. Cover the circle by
+three consecutive closed arcs of length $2\pi/3$, the third centred
+at $e$ and the first two in the half-circles of nonnegative and
+nonpositive $f$-coordinate, respectively. Add the two caps to the
+first two colours according to the same signs. Give the lower arcs
+with indices $\{0,1\},\{2,3\},\{4\}$ colours $3,1,2$, respectively.
+To deal with cross edges, put $K=K_2\cup K_3\cup K_4$. It misses
+$S(B)$, $K_0\cup K_1$ and $-K$, since the pentagon has distinct
+vertices and no antipodal pair, and $\cos t>0$. Choose an open
+neighbourhood of $K$ in $W$ whose closure still misses the circle
+and $K_0\cup K_1$ and contains no antipodal pair. Remove the open
+neighbourhood from colours $1,2$ and add its closure to colour $3$.
+The three sets are compact, and none contains an edge.
+
+\section{Lifting diameter pairs in four dimensions}\label{sec:lift}
+
+Let $X\subset\R^4$ be compact of diameter one. For a bounded set of
+positive diameter, one can first rescale and take the closure, then
+restrict the resulting partition to the original set. Write $x\sim y$ if
+$|x-y|=1$, and let $A$ be the set of endpoints of these pairs. It is
+compact, being the projection of a closed subset of $X\times X$.
+Fix an origin and put $k(x,y)=-x\cdot y$. We seek a function
+$g\colon A\to(0,\infty)$ satisfying
+\begin{equation}\label{eq:lift}
+ g(x)g(y)\ge k(x,y)\quad(x,y\in A),\qquad
+ g(x)g(y)=k(x,y)\quad(x\sim y).
+\end{equation}
+Thus the vectors $(x,g(x))$ have pairwise nonnegative inner products,
+and every diameter pair lifts to an orthogonal pair. Write
+\[
+ v(x)=\frac{(x,g(x))}{\sqrt{|x|^2+g(x)^2}},\qquad V=v(A).
+\]
+
+\begin{proposition}\label{prop:lift}
+Suppose that $g$ is a continuous solution of \eqref{eq:lift}.
+For every orthogonal pair $p,q\in V$ minimising $p_5^2+q_5^2$ among
+all such pairs, suppose that the fifth coordinate is locally constant
+on $V$ at $p$ and at $q$. Then $X$ can be partitioned into at most
+five sets of diameter strictly less than one. In particular, it suffices
+that the fifth coordinate take only finitely many values on $V$.
+\end{proposition}
+
+\begin{proof}
+The set $V$ is compact and its fifth coordinate is positive.
+Every point of $V$ is an endpoint of an orthogonal pair, since every
+$x\in A$ has a neighbour. Theorem~\ref{thm:height} therefore gives a
+cover of $V$ by at most five compact independent sets. Their preimages
+under $v$ are compact and contain no diameter pair, so each has
+diameter less than one.
+
+Enlarge each preimage slightly to an open neighbourhood in $X$ whose
+closure still has diameter less than one. The compact remainder misses
+$A$, so adjoining it to any one of the closures creates no diameter
+pair. The enlarged set is compact and hence still has diameter less
+than one. Removing overlaps in order gives the partition.
+\end{proof}
+
+The local condition concerns the normalised height $v(x)_5$, with
+separate neighbourhoods at the two endpoints. The minimisation includes
+any additional orthogonal pairs arising from equality in the first
+inequality of \eqref{eq:lift} at distances below one.
+
+\subsection{Three concentric spheres}
+
+Suppose that $A$ lies on three spheres about the chosen origin with
+squared radii $r_1<r_2<r_3<1/2$. Denote the respective layers by
+$A_i$ and put $w_i=1/2-r_i$. Assume that $w_2=\sqrt{w_1w_3}$, that
+$A_2$ contains no diameter pair, and that
+\[
+ |x-y|^2\le 1-(\sqrt{w_1}-\sqrt{w_3})^2
+ \qquad (x\in A_1,\ y\in A_3).
+\]
+Then Proposition~\ref{prop:lift} applies. Indeed, take $g$ constant on
+each layer, with values $g_1=\sqrt{w_1}$, $g_3=\sqrt{w_3}$ and
+$g_2=(g_1+g_3)/2$. For $x\in A_i$ and $y\in A_j$ we have
+\[
+ 2(x\cdot y+g_i g_j)=1-|x-y|^2+2g_i g_j-w_i-w_j.
+\]
+The correction $2g_i g_j-w_i-w_j$ vanishes within layers $1$ and $3$
+and between consecutive layers. It equals $(g_1-g_3)^2/2$ within
+layer $2$ and $-(g_1-g_3)^2$ between layers $1$ and $3$.
+This proves \eqref{eq:lift}, and the normalised height is constant
+on each layer.
+
+All four allowed types of diameter pair can occur together.
+Take such radii with $r_1>1/4$ and use two mutually orthogonal
+coordinate planes, one for each $i\in\{1,3\}$. In plane $i$ choose a
+point of layer $i$ and two unit neighbours, one in layer $i$ and one
+in layer $2$. Both central angles exist and are obtuse, since the
+radii sum to more than one and their squares sum to less than one.
+Measure both angles in the same direction from the first point.
+The neighbours then subtend an angle less than $\pi/2$ and are less than one
+apart. Points in different planes have zero inner product, so the
+cross distances also satisfy the stated bounds. The two noncollinear
+triples together span $\R^4$ affinely.
+
+\subsection{An alternating product criterion}
+
+\begin{proposition}\label{prop:cycle}
+A positive solution of \eqref{eq:lift} exists if and only if
+$k(x,y)>0$ on diameter pairs and the following test holds.
+For every $m\ge 1$ and every list of ordered diameter pairs
+$(x_i,y_i)$, with repetitions allowed and $x_{m+1}=x_1$, we have
+\begin{equation}\label{eq:lift-cycle}
+ \prod_{i=1}^m k(x_{i+1},y_i)\le \prod_{i=1}^m k(x_i,y_i)
+ \qquad\text{if all } k(x_{i+1},y_i)>0.
+\end{equation}
+Every positive solution is Lipschitz.
+\end{proposition}
+
+Positivity on diameter pairs holds, for instance, if $|x|\le R<1/\sqrt2$
+on $A$, since then $k(x,y)=(1-|x|^2-|y|^2)/2\ge 1/2-R^2$ for $x\sim y$.
+Assuming this positivity, put $c=-\log k$ where $k>0$ and $c=+\infty$
+elsewhere. Then \eqref{eq:lift-cycle} is $c$-cyclical monotonicity of
+the ordered diameter pairs. Under this condition a $c$-potential
+exists by
+\cite[Fact~1.18 and Theorem~4.11]{BBG}. Indeed, the cost is continuous
+in the extended reals, its finite domain is open in $A\times A$, and
+the diameter pairs form a compact subset of that domain.
+We give a direct proof that produces a single Lipschitz function for
+both factors in \eqref{eq:lift}.
+
+\begin{proof}
+Multiplying the inequalities for $(x_{i+1},y_i)$ and using equality
+on $(x_i,y_i)$ proves necessity. Conversely, let
+$d=\min_{x\sim y} k(x,y)>0$ and $R=\max_{x\in A}|x|$.
+For $x\sim y$ and $k(z,y)>0$, allow a step from $x$ to $z$ of weight
+\[
+ L(x,y,z)=\log\frac{k(z,y)}{k(x,y)}.
+\]
+By \eqref{eq:lift-cycle} every closed walk has nonpositive weight.
+Each step has weight at most $M=\log(R^2/d)$. If $|x-z|<d/(2R)$,
+any neighbour $y$ of $x$ gives a step with
+\[
+ L(x,y,z)\ge \log(1-R|x-z|/d)\ge -2R|x-z|/d,
+\]
+since $|k(z,y)-k(x,y)|\le R|x-z|$. The reverse step has the same
+lower bound using a neighbour of $z$.
+
+Partition $A$ into finitely many sets of diameter less than $d/(2R)$
+using a finite cover, and let $N$ be their number. Any walk starting
+and ending in one part has weight at most one, by closing it with a
+single reverse step. In an arbitrary walk, take the segment up to the
+last visit to the initial part, then the step out of that part if one
+remains. Repeat on the remaining walk. Each stage removes a part from
+further consideration, so the total weight is at most $N(1+M)$.
+
+Let $F(z)$ be the supremum of the weights of all finite walks ending
+at $z$, allowing any starting point and the empty walk. Thus $F$ is
+bounded. Appending a step gives
+\[
+ F(z)-F(x)\ge L(x,y,z).
+\]
+The two short steps above give a uniform local Lipschitz bound on $F$,
+hence a global one by boundedness. Set
+\[
+ G(y)=\max_{z\in A} k(z,y)e^{-F(z)}.
+\]
+Every neighbour $x$ of $y$ attains this maximum by the step inequality,
+so $G(y)>0$. Thus $e^{F(x)}G(y)\ge k(x,y)$ with equality for $x\sim y$.
+Interchanging $x,y$ and taking the geometric mean gives a solution
+$g(x)=(e^{F(x)}G(x))^{1/2}$.
+
+For any positive solution, division by the equality at $x\sim y$
+shows that $\log g$ satisfies the same step inequality as $F$.
+The two short steps give continuity, hence boundedness on $A$,
+and then a global Lipschitz bound for $\log g$ and for $g$.
+\end{proof}
+
+This test decides the existence of the lift at a fixed origin.
+The local constancy required by Proposition~\ref{prop:lift} remains
+a separate condition on the chosen solution.
+
+\subsection{A family with varying normalised height}
+
+A spherical cap illustrates the role of local constancy. Fix the
+origin and use the fifth coordinate as height throughout this example.
+With $e_1,\dots,e_4$ the standard basis of $\R^4$, take the point
+$x=-e_1/2$ and, for sufficiently small $\varepsilon>0$, the cap
+\[
+ y=u-e_1/2,\qquad u\in S^3,\quad u_1\ge 1-\varepsilon.
+\]
+The cap lies near $e_1/2$, so its points have pairwise positive inner
+products and its diameter is less than one. Every $y$ is a unit
+neighbour of $x$. Thus the solutions of \eqref{eq:lift} are exactly
+\[
+ g(x)=a>0,\qquad g(y)=\frac{u_1-1/2}{2a}.
+\]
+The height $v(y)_5$ is positive throughout the cap and increases
+strictly with $u_1$ since $|y|^2=5/4-u_1$. For every $a$ the
+minimising pairs join $v(x)$ to images of rim points. Each such
+image is approached by images of interior points with greater height,
+all orthogonal to $v(x)$. Hence local constancy fails even relative
+to the set of orthogonal pair endpoints.
+
+Now add $p=e_3/4+e_2/2$ and $q=e_3/4-e_2/2$, take $a=1/2$ and set
+$g(p)=g(q)=\sqrt3/4$. The pair $p,q$ is a diameter pair and lifts to
+an orthogonal pair. All distances between the new and old points are
+strictly below one and the corresponding lifted inner products are
+positive, by continuity from $\varepsilon=0$. The sum of squared
+heights at $v(p),v(q)$ is $3/4$. On the original pairs it tends
+uniformly to one as $\varepsilon\downarrow0$. Thus $v(p),v(q)$ are the
+isolated endpoints of the unique minimising pair. Proposition~\ref{prop:lift}
+applies even though the cap gives a continuum of diameter pairs with
+endpoints at different distances from the origin. Both examples also
+admit a direct partition into two sets of smaller diameter. Separate
+$x$ from the cap and put $p$ with $x$ and $q$ with the cap when present.
+
+\subsection{An obstruction at every origin}
+
+There is a twelve-point set for which the orthogonality equations
+alone fail at every origin, even with arbitrary real fifth coordinates.
+Take orthonormal vectors $u,w$ in $\R^4$ and unit vectors $e_1,e_2,e_3$
+at angles $0,\pi/3,2\pi/3$ in the complementary plane. Put
+\[
+ t=10^{-3},\qquad \rho=\tfrac12\sqrt{1-2t^2},\qquad c_i=it(u+w),
+ \qquad i=1,2,3.
+\]
+In group $i$ take the four points
+\[
+ x_i^\pm=c_i+\rho e_i\pm tu,\qquad
+ y_i^\pm=c_i-\rho e_i\pm tw.
+\]
+All four distances from an $x$ to a $y$ within a group equal one,
+and the other two distances equal $2t$. Between groups the squared
+distance is at most $3\rho^2+2(4t)^2<1$, since each of the $u,w$
+coordinates lies in $[0,4t]$. The differences within the groups span
+$u,w,e_1,e_2$, so the set has full affine dimension.
+
+For an origin $o$, orthogonality of the four lifted diameter pairs in
+group $i$ would make the matrix
+\[
+ M_{\sigma\tau}=-(x_i^\sigma-o)\cdot(y_i^\tau-o)
+   =\tfrac12(1-|x_i^\sigma-o|^2-|y_i^\tau-o|^2),
+ \qquad \sigma,\tau\in\{+,-\},
+\]
+an outer product of the two lists of fifth coordinates.
+Subtracting the first row from the second and the first column from
+the second gives
+\[
+ 0=\det M=-4t^2(it-o\cdot u)(it-o\cdot w).
+\]
+This requires $o\cdot u=it$ or $o\cdot w=it$.
+Two numbers cannot account for the three distinct values of $it$.
+The set itself splits into the $x$ points and the $y$ points, both
+of diameter less than one. The obstruction concerns only lifts that
+retain the four translated coordinates and add a single coordinate.
+
+\appendix
+
+\section{Neighbours with nonzero planar projection}\label{app:planar}
+
+We prove Lemma~\ref{lem:planar}. Fix an orientation of the plane and
+take a right angle as the unit, so directions are given modulo four.
+All quadrants are closed.
+Thus a boundary ray belongs to both incident quadrants and the origin
+belongs to all four.
+
+\begin{lemma}\label{lem:adjacent-quadrants}
+Let $A,D$ be nonempty compact subsets of the unit circle with
+$u\cdot v\ge 0$ for every $u\in A$ and $v\in D$. One can choose consecutive
+quadrants $I_1,I_2$ such that $I_1\cap A=I_2\cap D=\varnothing$.
+These disjointness conditions persist under small rotations.
+One can also arrange that no boundary ray of the four quadrants points
+in a direction in $D$ orthogonal to any member of $A$.
+\end{lemma}
+
+\begin{proof}
+Each member of $D$ determines a closed semicircle containing $A$. Set the angular
+origin so that a shortest closed arc containing $A$ is $[0,d]$,
+where $0\le d\le 2$. Both endpoints belong to $A$.
+For $d<2$ they force $D\subset[d-1,1]$. Take
+\[
+ I_1=[d+1/2,d+3/2],\qquad I_2=[d+3/2,d+5/2],
+\]
+where the intervals specify the directions of the quadrants.
+For $d=2$ we have $D\subset\{1,3\}$. If $3\notin D$ the same choice
+works. If $3\in D$, then $A=\{0,2\}$ and we take
+$[1/2,3/2]$ and $[3/2,5/2]$.
+In each case compactness permits a small rotation. For $d<2$ every
+direction in $(d-1,1)$ makes an acute or zero angle with every
+direction in $[0,d]$. Thus only the endpoints of $[d-1,1]$ need be
+avoided by the boundary rays. For $d=2$ there are again at most two
+directions to avoid.
+\end{proof}
+
+\subsection*{Directions near \(q\)}
+
+Use the coordinates of \eqref{eq:coordinates}. We start with four
+colours for the four quadrants in $H$ and a fifth for $E$. To put $q$
+in the first colour, we need to move all its neighbours out of that
+colour while preserving strict positivity on each compact set.
+The following normalisation tests a proposed move even against points
+arbitrarily close to $q$.
+
+For $z\in V\setminus\{q\}$ put
+\[
+ \ell_z=\sqrt{1-Q_z^2},\qquad
+ B_z=(P_z,R_z,\pi_z)/\ell_z .
+\]
+Here $\ell_z>0$ since $Q_z\ge 0$ and $z\ne q$.
+For $B=(P,R,\xi)$ write
+$F_B(x)=P P_x+R R_x+\xi\cdot\pi_x$. Then
+\begin{equation}\label{eq:planar-test}
+ x\cdot z=Q_xQ_z+\ell_z F_{B_z}(x).
+\end{equation}
+In particular $F_{B_z}(x)>0$ rules out adjacency. For $x\in N(q)$
+we have $F_B(x)\ge 0$ for every $B$ in the closure of the set of all
+$B_z$, since $Q_x=0$.
+
+Define two sets on the unit circle of $L$ by
+\[
+ A=\overline{\{\pi_x/t_x\mid x\in N(q),\ t_x>0\}},\qquad
+ D=\{v\in L\mid |v|=1,\ v\cdot u\ge 0\ \text{for all }u\in A\}.
+\]
+By hypothesis $A\ne\varnothing$. If a limit of normalised directions
+has the form $B=(0,0,\xi)$, then $|\xi|=1$ and $F_B(x)\ge0$ for
+$x\in N(q)$ gives $\xi\in D$.
+
+We use neighbourhoods relative to $V$ throughout. Compact independent
+sets have open neighbourhoods with independent closures, by the positive
+minimum of the inner product on the square of each nonempty set.
+The same argument preserves the absence of edges between two compact
+sets when we enlarge them slightly. Recall that $E$ is independent
+and that points of $H\setminus\{p,q\}$ projecting into a common
+quadrant are never adjacent. By \eqref{eq:neighbour}, $P_y>0$ on $E$.
+The only further height bound we use follows from \eqref{eq:local}
+at $q$. With $k=a/\lambda$ it reads
+\begin{equation}\label{eq:planar-local}
+ R_y=\frac{b(1-Q_y)-aP_y}{\lambda}\ge -kP_y\qquad\text{near }q.
+\end{equation}
+
+\subsection*{The case \(D=\varnothing\)}
+
+Set
+\[
+ Y=\overline{\{B_y\mid y\in E\}},\qquad
+ Z=\overline{\{B_z\mid z\in H\setminus\{q\}\}} .
+\]
+We have $P>0$ on $Y$. Indeed, if $B_{y_n}\to(0,R,\xi)$ for $y_n\in E$,
+then $P_{y_n}\to0$ since $\ell_{y_n}\le1$. Every accumulation point
+of $y_n$ lies in $N(p)\cap\{x\in V\mid R_x\le 0\}=\{q\}$ by
+\eqref{eq:neighbour}. Hence $y_n\to q$.
+Dividing \eqref{eq:planar-local} by $\ell_{y_n}$ gives $0\ge R\ge 0$,
+which would put $\xi$ in $D$. On $Z$ both $P$ and $R$ are nonnegative,
+and again $D=\varnothing$ gives $P+R>0$.
+
+We reserve an open neighbourhood $U$ of $p$ for the fifth colour.
+Choose it with independent closure avoiding $q$, with no edges from
+$\overline U$ to $N(q)$, and with $F_B>0$ on $\overline U$ for all
+$B\in Y$. This is possible by compactness since $N(q)$ is independent
+by the absence of orthogonal triples, $p\in N(q)$ and $F_B(p)=P$.
+On the compact set $M=N(q)\setminus U$ put
+\[
+ v_x=\pi_x/P_x,\qquad \rho_x=R_x/P_x>0 .
+\]
+For every $x\in M$ and $B=(P,R,\xi)\in Y\cup Z$ we have
+\begin{equation}\label{eq:planar-support}
+ (-\xi)\cdot v_x\le P+R\rho_x .
+\end{equation}
+The right side is strictly positive for $B\in Z$.
+
+\paragraph{Choosing the first quadrant.}
+For a starting angle $\sigma$ take $I_j=[\sigma+j-1,\sigma+j]$,
+$1\le j\le4$. A point $x\in M$ with $\pi_x\in I_1$ can move to colour
+$5$, $2$ or $4$ if \eqref{eq:planar-support} is strict throughout the
+corresponding set
+\[
+ Y,\qquad Z_2=\{B\in Z\mid \xi\in I_2\},\qquad
+ Z_4=\{B\in Z\mid \xi\in I_4\}.
+\]
+We show that for some $\sigma$ every such $x$ has a choice.
+
+Suppose otherwise. For each $\sigma$ some $x\in M$ with $\pi_x\in I_1$
+has equality in
+\eqref{eq:planar-support} at three witnesses
+$B_0\in Y$, $B_+\in Z_2$ and $B_-\in Z_4$.
+The set of all such $x$ as $\sigma$ varies is compact, since the angle
+circle, $M$, $Y$, and $Z$ are compact and the witness conditions are
+closed. Choose $x_*$ minimising $\rho_x$ on this set and abbreviate
+$v_*=v_{x_*}$ and $\rho_*=\rho_{x_*}$.
+For one choice of witnesses at $x_*$ form a convex combination
+$B_f=(P_f,0,\xi_f)$ of $B_0$ and $B_+$. This is possible since
+$R_0\le0\le R_+$. We have $P_f>0$ since $P_0>0$ and $R_+=0$ implies
+$P_+>0$. By linearity, $\nu=-\xi_f$ satisfies
+\begin{equation}\label{eq:planar-normal}
+ \nu\cdot v_x\le P_f=\nu\cdot v_*\qquad (x\in M).
+\end{equation}
+In particular $\nu\ne0$. Write $\theta=\arg\nu$.
+
+Now take any $\theta-1<\sigma<\theta$ and a point $x$ with three
+witnesses for this angle. For these witnesses put $n_\pm=-\xi_\pm$.
+Both $n_\pm\cdot v_x$ are positive, so $v_x\ne0$.
+Writing $\varphi=\arg v_x\in[\sigma,\sigma+1]$, we can lift the
+arguments of $n_+,n_-$ to satisfy
+\[
+ \varphi-1<\arg n_+\le\sigma<\theta<\sigma+1
+ \le\arg n_-<\varphi+1 .
+\]
+Indeed $-I_2$ and $-I_4$ have directions $[\sigma-1,\sigma]$ and
+$[\sigma+1,\sigma+2]$, and positivity gives the two strict outer bounds.
+Thus $n_+,n_-$ are linearly independent and $\nu$ is a positive linear
+combination of them. Equality at $x$ and \eqref{eq:planar-support} at
+$x_*$ give
+\[
+ n_\pm\cdot(v_x-v_*)\ge R_\pm(\rho_x-\rho_*)\ge0 .
+\]
+By \eqref{eq:planar-normal} both left sides vanish, so $v_x=v_*$.
+As $\sigma$ varies, the only direction common to all these first
+quadrants is $\theta$. Hence $\arg v_*=\theta$.
+Letting $\sigma\uparrow\theta$ now gives $\arg n_-\to\theta+1$ and
+$n_-\cdot v_*\to0$ since $|n_-|\le1$. Yet this inner product equals
+$P_-+R_-\rho_x$, bounded away from zero by compactness of $Z\times M$.
+This proves the claimed choice of $\sigma$.
+
+\paragraph{Moving the neighbours.}
+Fix these quadrants. The compact independent set
+$M_1=\{x\in M\mid\pi_x\in I_1\}$ has no edges to $\overline U$.
+At each of its points choose one of the three available colours.
+Strict positivity of $F_B$ for all $B$ in the corresponding compact
+set persists on the closure of a small open neighbourhood of the point.
+Take these neighbourhoods inside a common open neighbourhood of $M_1$
+whose closure is independent, avoids $q$ and has no edges to $\overline U$.
+Choose a finite subcover of $M_1$ and group its members by colour into
+open unions $W_5,W_2,W_4$. Put $W_3=\varnothing$ and $W=\bigcup_{j=2}^5 W_j$.
+The strict tests still hold on each $\overline W_j$ by finiteness.
+
+The compact set
+\[
+ G_1=\{x\in H\setminus(U\cup W)\mid\pi_x\in I_1\}
+\]
+contains $q$ and none of its neighbours. It is independent by the
+common quadrant property away from $p,q$. Choose an open neighbourhood
+$O_1$ of $G_1$ with independent closure. For $j=2,3,4$ set
+\[
+ G_j=\{x\in H\setminus(U\cup O_1)\mid\pi_x\in I_j\}
+       \cup\overline W_j .
+\]
+The first part omits both $p$ and $q$, and \eqref{eq:planar-test}
+excludes edges between the two parts. Take open neighbourhoods $O_j$
+of these compact independent sets with independent closures.
+Use the four $\overline O_j$ and the fifth set
+\[
+ \overline U\cup\overline W_5\cup
+ \Bigl(V\setminus\bigl(U\cup W\cup\textstyle\bigcup_{j=1}^4 O_j\bigr)\Bigr).
+\]
+The last term is compact and contained in $E$, since the four quadrants
+cover the plane. Its edges to the first two terms are excluded by the
+tests on $Y$. These five compact independent sets cover $V$, as
+$W_2\subset O_2$ and $W_4\subset O_4$.
+
+\subsection*{The case \(D\ne\varnothing\)}
+
+Choose $I_1,I_2$ by Lemma~\ref{lem:adjacent-quadrants}, including the
+boundary condition, and complete them in order by $I_3,I_4$. As $I_1$
+misses $A$, the neighbours of $q$ in the first quadrant all project
+to zero. We first move all of these except possibly $p$ to colour $2$.
+Set
+\[
+ Z'_2=\overline{\{B_z\mid z\in H\setminus\{q\},\ \pi_z\in I_2\}},
+ \qquad M_0=\{x\in N(q)\mid\pi_x=0\}.
+\]
+The set $Z'_2$ contains $B_p$, and $P+R>0$ throughout $Z'_2$ since
+$I_2$ misses $D$. Thus the continuous function
+$f(x)=\min_{B\in Z'_2}F_B(x)$ is positive on $M_0\setminus\{p\}$
+by \eqref{eq:neighbour}. Choose an open neighbourhood $O$ of the compact
+independent set $M_0$ whose closure is independent and avoids $q$.
+Put
+\[
+ W=O\cap\{x\in V\mid f(x)>\operatorname{dist}(x,M_0)\}.
+\]
+Then $M_0\setminus\{p\}\subset W$ and $f>0$ on
+$\overline W\setminus\{p\}$. Indeed, a zero of $f$ in $\overline W$
+must have distance zero to $M_0$. Define
+\[
+ \begin{aligned}
+ H_j&=\{x\in H\mid\pi_x\in I_j\}\setminus W &&(j=1,3,4),\\
+ H_2&=\{x\in H\mid\pi_x\in I_2\}\cup(H\cap\overline W).
+ \end{aligned}
+\]
+These compact sets cover $H$. Each $H_j\setminus\{p,q\}$ is independent,
+using \eqref{eq:planar-test} and $f>0$ for the two parts of $H_2$.
+Also $H_1\cap N(q)\subset\{p\}$.
+
+\paragraph{Points of \(E\) close to \(q\).}
+We claim that for some $0<\delta<1/3$, if $y\in E$, $|y-q|\le\delta$
+and $y$ has a neighbour in $H_1$, then it has no neighbour in $H_j$
+for \emph{every} $j$ with $\pi_y\in I_j$.
+
+Otherwise take $y_n\in E$ tending to $q$ with neighbours
+$x_n\in H_1$ and $z_n\in H_j$, where $\pi_{y_n}\in I_j$. Pass to a
+subsequence with $j$ fixed and
+$x_n\to x$, $z_n\to z$, $B_{y_n}\to B=(P,R,\xi)$.
+Then $x=p$ and $z\in N(q)$. By \eqref{eq:planar-test},
+$F_{B_{y_n}}(x_n)\le0$, so $P=0$. As before, \eqref{eq:planar-local}
+gives $R=0$. Hence $\xi\in D\cap I_j$, which rules out $j=2$.
+It follows that $\pi_{z_n}\in I_j$ and $z\notin W$.
+
+If $z=p$, then for all large $n$ we have
+\[
+ P_{y_n}P_{z_n}+R_{y_n}R_{z_n}
+ \ge P_{y_n}(P_{z_n}-kR_{z_n})>0 ,
+\]
+by \eqref{eq:planar-local}, $R_{z_n}\ge0$ and $P_{y_n}>0$.
+The other terms in $y_n\cdot z_n$ are nonnegative by the common
+quadrant, a contradiction. Thus $z\ne p$. Since $z\notin W$ and
+$M_0\setminus\{p\}\subset W$, we have $\pi_z\ne0$.
+Now $F_{B_{y_n}}(z_n)\le0$ gives $\xi\cdot\pi_z\le0$.
+The vectors are in the same closed quadrant, so they are orthogonal
+and lie on its boundary rays. This contradicts our choice of quadrants
+since $\pi_z/t_z\in A$ and $\xi\in D$. The claim follows.
+
+\paragraph{Completing the cover.}
+Put $K=\{x\in V\mid |x-q|\le\delta\}$ and
+$J=\{x\in V\mid R_x\le0,\ |x-q|\ge\delta\}$.
+The set $K$ is independent since its diameter is less than $\sqrt2$.
+By \eqref{eq:neighbour} there are no edges from $p$ to $J$.
+Choose an open neighbourhood $U$ of $p$ with independent closure
+avoiding $q$ and with no edges from $\overline U$ to $J$.
+The compact set $H_1\setminus U$ is independent and contains $q$.
+Choose an open neighbourhood $T$ of $q$ with $\overline T\subset K$
+so small that
+\[
+ G_1=(H_1\setminus U)\cup\overline T
+\]
+is still independent. Put $G_j=H_j\setminus(U\cup T)$ for $j=2,3,4$.
+These four compact independent sets cover $H\setminus U$.
+
+Each point of the compact independent set
+$C=\{x\in K\setminus U\mid R_x\le0\}$ has no edges to at least one
+$G_j$. For $R_x=0$ use a set containing $x$. For $R_x<0$ use $G_1$
+if $x$ has no neighbour in $H_1$, since $\overline T\subset K$.
+Otherwise use a quadrant containing $\pi_x$ and the preceding claim.
+For each point take a relatively open neighbourhood in $C$ whose
+closure still has no edges to the chosen $G_j$. Take a finite subcover
+and add each of its closures to the corresponding $G_j$. The enlarged
+sets remain compact and independent since $C$ is independent.
+
+Finally take open neighbourhoods of the four enlarged sets with
+independent closures. Use their closures as the first four sets.
+The compact remainder outside these open neighbourhoods and $U$ lies
+in $E\cap J$, so its union with $\overline U$ is a compact independent
+fifth set. This completes the proof of Lemma~\ref{lem:planar}.
+
+\section{Three orthogonal directions}\label{app:triple}
+
+\begin{theorem}\label{thm:triple}
+Let $V\subset S^4\subset\R^5$ be nonempty and compact, with
+$x\cdot y\ge0$ for all $x,y\in V$. Suppose there are three
+orthonormal vectors $p,q,r$ such that
+\[
+ x\cdot p,\ x\cdot q,\ x\cdot r\ge0\qquad (x\in V).
+\]
+Then $V$ is the union of at most five compact sets on each of
+which all inner products are strictly positive. The three vectors
+need not belong to $V$.
+\end{theorem}
+
+Adjoin $p,q,r$ to $V$, retaining the notation $V$. A cover of
+the enlarged set restricts to one of the original set. Write
+\[
+ x=x_p p+x_q q+x_r r+T_x,\qquad
+ T_x\in(\spn\{p,q,r\})^{\perp},\qquad t_x=|T_x|.
+\]
+In this appendix we use radians. On $U=\{x\in V:t_x>0\}$ put
+\[
+ \theta_x=\arg T_x\pmod{2\pi},\qquad
+ a_i(x)=x_i/t_x\quad (i=p,q,r).
+\]
+We identify angles with unit directions in the projection plane.
+Thus for $x,y\in U$,
+\begin{equation}\label{tri:product}
+ \frac{x\cdot y}{t_xt_y}=
+ \cos(\theta_x-\theta_y)+\sum_{i=p,q,r}a_i(x)a_i(y).
+\end{equation}
+
+As $T_x$ tends to zero, all four quadrant colours may accumulate
+at the same point. We first try to use the colours of $p,q,r$
+both near zero projection and in two of the quadrants. If this
+fails, two of the coordinates are strictly positive throughout
+$U$. We then vary the fifth colour and study the orthogonal
+paths forced by the other four.
+
+\subsection*{Two sets of directions at a vertex}
+
+If $U$ is empty, the three sets $x_i\ge1/\sqrt3$ suffice.
+If some $x\in V$ has $x_p=x_q=x_r=0$, use it as a fourth
+orthonormal vector. Every point now has four nonnegative
+coordinates and one further coordinate $b$. If a point has all
+four coordinates zero, use it as the fifth basis vector. All five
+coordinates are then nonnegative and the five conditions that
+a given coordinate be at least $1/\sqrt5$ give the desired cover.
+Otherwise the maximum of the first four coordinates has a positive
+minimum $m$. Take $0<\epsilon<m^2$. Use one set $b\le-\epsilon$
+and, for each of the first four coordinates, one set where that
+coordinate is at least $m$ and $b\ge-\epsilon$. The inner products
+within these sets are at least $\epsilon^2$ and $m^2-\epsilon$,
+respectively.
+
+We may therefore suppose that $U$ is nonempty and every point
+has at least one positive coordinate among the first three.
+We record two observations.
+
+\begin{itemize}
+\item
+If two sets of unit directions have nonnegative inner products
+across the sets, only finitely many pairs across them are
+orthogonal. Indeed, if both sets are nonempty, lift the first
+into a closed semicircle centred at any member of the second.
+A direction perpendicular to some member of the second set
+must be a first or last direction in this lift. Otherwise
+directions on either side would give inner products of opposite
+signs. Each extreme direction has just two perpendiculars.
+
+Consequently we can rotate four consecutive closed quadrants by an
+arbitrarily small amount so that the points of $U$ in each
+quadrant form an independent set. An orthogonal pair in the
+same quadrant would have perpendicular projections and disjoint
+sets of positive coordinates by \eqref{tri:product}. For any
+two fixed disjoint coordinate supports, the two corresponding
+sets of directions have nonnegative inner products across them.
+There are only finitely many choices of supports, so we can keep
+all boundary rays away from the finitely many perpendicular pairs.
+
+\item
+For $i\in\{p,q,r\}$ and $M>1$, the compact set
+\[
+ C_i(M)=\{x\in V:x_i\ge1/4,\ x_i\ge M t_x\}
+\]
+is independent. Moreover every $y\in U$ with $a_i(y)\ge\lambda$
+has positive inner product with all of $C_i(M)$ if $M\lambda>1$.
+Both assertions follow from $x\cdot y\ge x_i y_i-t_xt_y$,
+using $x_i\ge1/4$ when $t_x=0$.
+\end{itemize}
+
+At $p$ consider the two closed sets of directions
+\[
+ \begin{aligned}
+ A_p&=\overline{\{\theta_x:x\in U,\ x_p=0\}},\\
+ L_p&=\bigcap_{n\ge1}
+ \overline{\{\theta_x:x\in U,\ a_q(x)+a_r(x)\le 1/n\}}.
+ \end{aligned}
+\]
+Thus $L_p$ consists of all limits along sequences on which
+$a_q+a_r\to0$. Define the other four sets by permutation.
+
+\begin{lemma}\label{tri:both}
+If $A_p$ and $L_p$ are both nonempty, $V$ has a compact $5$-cover.
+\end{lemma}
+
+\begin{proof}
+Fix $x\in U$ with $x_p=0$. In \eqref{tri:product} let $\theta_y$
+tend to an element of $L_p$ with $a_q(y)+a_r(y)\to0$.
+The resulting cosine is nonnegative. Taking the closure on
+the $x$ side shows that $A_p,L_p$ have nonnegative inner products
+across them. Lemma~\ref{lem:adjacent-quadrants} gives adjacent
+closed quadrants $I,J$ disjoint from $A_p,L_p$, respectively.
+By a small rotation preserving both exclusions, we may arrange
+that all four quadrants are independent on $U$.
+
+There is a $\lambda>0$ such that
+$\max(a_q(x),a_r(x))\ge\lambda$ whenever $\theta_x\in J$.
+Otherwise a limiting direction would belong to $J\cap L_p$.
+Choose $M>1$ with $M\lambda>1$. Put $C_i=C_i(M)$ for $i=q,r$
+and remove their relative interiors from $V$, leaving a compact
+set $W$. Every $x\in W$ with $t_x=0$ has $x_q,x_r\le1/4$,
+so $x_p>0$. Thus the compact set
+\[
+ D=\{x\in W:t_x=0\ \text{or}\ \theta_x\in I\}
+\]
+has $x_p>0$ throughout. It is independent since the projection
+inner products are nonnegative there. By compactness and continuity
+it has a closed independent neighbourhood $C_p$ in $V$.
+Now $Z=W\setminus\operatorname{int}_V C_p$ is a compact subset
+of $U$ with no direction in $I$.
+
+For each $i=q,r$, add to $C_i$ the points of $Z$ with
+$\theta_x\in J$ and $a_i(x)\ge\lambda$. They are independent
+within $J$ and have positive inner products with $C_i$ by the
+choice of $M$. These additions cover the part of $Z$ in $J$.
+The other two quadrants give two more independent sets on $Z$.
+All five sets are compact.
+\end{proof}
+
+\subsection*{When two of the limiting sets are empty}
+
+\begin{lemma}\label{tri:empty}
+If $L_p=L_q=\varnothing$, then $V$ has a compact $5$-cover.
+\end{lemma}
+
+\begin{proof}
+By compactness of the direction circle there is a $\lambda>0$
+such that on $U$
+\begin{equation}\label{tri:lambda}
+ \max(a_q,a_r)\ge\lambda,\qquad \max(a_p,a_r)\ge\lambda.
+\end{equation}
+Choose $M_r>1$ with $M_r\lambda>1$, and put
+\[
+ C_r=C_r(M_r),\qquad W=V\setminus\operatorname{int}_V C_r.
+\]
+We will give two adjacent sectors to $p$ and $q$, sending the
+points with small respective coordinates to $C_r$. For this
+we need some freedom to shorten the two sectors.
+
+\paragraph{An angular margin.}
+We claim that only finitely many perpendicular direction pairs
+occur as limits of directions of adjacent $x,y\in U\cap W$.
+Along any such sequence pass to a subsequence on which the six
+ratios $a_i$ at the two ends have limits in $[0,\infty]$.
+By \eqref{tri:product},
+\[
+ \sum_{i=p,q,r}a_i(x)a_i(y)=-\cos(\theta_x-\theta_y)\longrightarrow0.
+\]
+The two sets of indices with nonzero limits are disjoint and
+nonempty. One is a singleton, necessarily $\{r\}$ by
+\eqref{tri:lambda}. Say it is the set for $x$.
+If $a_r(x)\to\infty$, then $x\to r$, impossible in $W$.
+Thus $t_x=(1+\sum_i a_i(x)^2)^{-1/2}$ has positive limit.
+By compactness the $x$ limit lies in $U$ and has zero $p,q$
+coordinates. The limiting directions belong respectively to
+\[
+ \begin{aligned}
+ E&=\{\theta_z:z\in U,\ z_p=z_q=0\},\\
+ B&=\{\lim_n\theta_{y_n}:y_n\in U,\ a_r(y_n)\to0\},
+ \end{aligned}
+\]
+where only convergent direction sequences enter the second set.
+For fixed $z$ as in $E$, apply \eqref{tri:product} to $z,y_n$
+and pass to the limit. This gives nonnegative inner products
+across $E,B$. The first observation above proves the claim.
+
+Choose axes avoiding all these limiting pairs. Some
+$0<\gamma<\pi/8$ then allows each of the four closed quadrants
+to be enlarged by $\gamma$ at both ends while retaining
+independence on $U\cap W$. Otherwise let the enlargement tend
+to zero and take limiting directions of adjacent pairs in one
+enlarged quadrant. Their angular distance is at least $\pi/2$
+by \eqref{tri:product}, so the limits must be the two boundary
+directions, contrary to the choice of axes.
+
+\paragraph{Choosing the sectors.}
+Consider the compact plane sets
+\[
+ \begin{aligned}
+ K&=\{0\}\cup\overline{\{T_x/x_r:x\in U,\ a_p(x)=0\}},\\
+ D&=\{0\}\cup
+ \{\lim_n(-T_{y_n}/(y_n)_r):y_n\in U,\ a_q(y_n)\to0\}.
+ \end{aligned}
+\]
+In $D$ we take all existing limits and may omit finitely many
+terms. By \eqref{tri:lambda}, $a_r$ is at least $\lambda$ on
+the defining set for $K$ and eventually on each sequence for
+$D$. Both sets are bounded by $1/\lambda$ in norm. To see that
+$D$ is closed, let $v_n\in D$ tend to $v\ne0$. For large $n$,
+choose $y_n$ with $a_q(y_n)<1/n$ and
+$|-T_{y_n}/(y_n)_r-v_n|<1/n$. This gives $v\in D$.
+For $u\in K$ and $v\in D$,
+\begin{equation}\label{tri:polar}
+ u\cdot v\le1.
+\end{equation}
+Indeed, first fix $x\in U$ with $a_p(x)=0$. When $a_q(y)\to0$,
+\[
+ \frac{T_x}{x_r}\cdot\frac{-T_y}{y_r}
+ \le 1+\frac{a_q(x)a_q(y)}{a_r(x)a_r(y)}=1+o(1).
+\]
+Passing to the limit in $y$, then taking the closure on the
+$x$ side, proves \eqref{tri:polar}.
+
+Put
+\[
+ I_+=[\gamma,\pi/2],\quad J_+=[\pi/2,\pi-\gamma],
+ \qquad I_-=-I_+,\quad J_-=-J_+.
+\]
+For at least one sign, equality in \eqref{tri:polar} is impossible
+when $\arg u\in I_\pm$ and $\arg(-v)\in J_\pm$.
+Otherwise choose equality pairs $(u_+,v_+)$ and $(u_-,v_-)$.
+The directions of $u_+,v_-$ lie in $[\gamma,\pi/2]$, those
+of $u_-,v_+$ in $[-\pi/2,-\gamma]$. None can be $\pm\pi/2$
+since both matched inner products are positive. Hence
+$\det(u_+,u_-)<0$ and $\det(v_+,v_-)>0$, giving
+\[
+ 1-(u_+\cdot v_-)(u_-\cdot v_+)
+ =\det(u_+,u_-)\det(v_+,v_-)<0.
+\]
+Yet both cross terms lie in $[0,1]$ by their directions and
+\eqref{tri:polar}. Fix a successful choice $I,J$.
+
+\paragraph{Choosing the coordinate bounds in order.}
+There exist $0<\delta_q<\lambda$ and $\eta>0$ such that
+\begin{equation}\label{tri:qbound}
+ u\cdot(-T_y/y_r)\le1-\eta
+\end{equation}
+for every nonzero $u\in K$ with $\arg u\in I$ and every
+$y\in U$ with $\theta_y\in J$, $a_q(y)\le\delta_q$.
+Otherwise we could take $a_q(y)\to0$ with left side at least
+$1-o(1)$. Subsequential limits would give an equality pair
+in $K,D$ in the forbidden directions. Neither limit could be zero
+since both factors are bounded.
+
+Choose $M_q>1$ with $M_q\delta_q>1$. Put $C_q=C_q(M_q)$ and
+$W'=W\setminus\operatorname{int}_V C_q$.
+There now exists $0<\delta_p<\lambda$ such that
+\begin{equation}\label{tri:pbound}
+ (T_x/x_r)\cdot(-T_y/y_r)<1
+\end{equation}
+for all $y$ as in \eqref{tri:qbound} and all $x\in U\cap W'$
+with $\theta_x\in I$, $a_p(x)\le\delta_p$.
+Indeed, on a sequence of violations with $a_p(x)\to0$,
+we would have $\lambda\le a_r(x)\le1/\lambda$, the upper
+bound following from $|T_y/y_r|\le1/\lambda$.
+Also $a_q(x)$ would be bounded, since divergence along a
+subsequence would give $x\to q$, excluded from $W'$.
+Thus $t_x$ stays bounded away from zero. Passing to a
+subsequence gives a limit in $U$ with $p$-coordinate zero.
+Consequently $T_x/x_r$ tends to a nonzero $u\in K$ with
+$\arg u\in I$. Replacing $T_x/x_r$ by $u$ costs $o(1)$
+uniformly in $y$, contradicting \eqref{tri:qbound}.
+
+\paragraph{The cover.}
+Choose $M_p>1$ with $M_p\delta_p>1$. Set $C_p=C_p(M_p)$ and
+$Z=W'\setminus\operatorname{int}_V C_p$. Then $Z$ is compact
+in $U$, since every point with $t_x=0$ has some coordinate
+strictly greater than $1/4$. Make the following additions from $Z$.
+\begin{center}
+\begin{tabular}{c@{\qquad}cc}
+Direction & Add to $C_p$ or $C_q$ & Add to $C_r$\\
+\hline
+$I$ & $a_p\ge\delta_p$ to $C_p$ & $a_p\le\delta_p$\\
+$J$ & $a_q\ge\delta_q$ to $C_q$ & $a_q\le\delta_q$
+\end{tabular}
+\end{center}
+Each group is independent within its sector. For the additions
+to $C_r$, \eqref{tri:lambda} gives $a_r\ge\lambda$ and
+\eqref{tri:pbound} gives positive inner products between the
+two groups, since $x_ry_r+T_x\cdot T_y>0$.
+All additions have positive inner products with the respective
+original sets by the choices of $M_i$. The two quadrants on
+the other side of the horizontal axis, enlarged as above, cover
+the remaining directions of $Z$ and give two independent sets.
+All five sets are compact.
+\end{proof}
+
+\subsection*{Chains turning in opposite directions}
+
+Suppose from now on that $V$ has no compact $5$-cover.
+By Lemma~\ref{tri:empty}, at least two of the sets $L_i$ are
+nonempty. Lemma~\ref{tri:both} makes the corresponding $A_i$
+empty. After relabelling we thus have
+\begin{equation}\label{tri:positive}
+ x_p,x_q>0\qquad(x\in U).
+\end{equation}
+In particular adjacent points in $U$ have projections making
+an angle strictly greater than $\pi/2$.
+
+In this appendix, for $\sigma\in\{+1,-1\}$, a
+\emph{chain of sign $\sigma$} is a
+sequence $C=(x_n)_{n\ge0}$ in $U$ satisfying
+\[
+ \begin{gathered}
+ x_n\cdot x_{n+1}=0,\qquad x_{2j}\longrightarrow p,\qquad
+ x_{2j+1}\longrightarrow q,\\
+ \theta_{x_n}=\alpha+\sigma n\pi/2+o(1)\pmod{2\pi},
+ \qquad M(C)=\limsup_n a_r(x_n)<\infty
+ \end{gathered}
+\]
+for some real $\alpha$. The phase $\phi(C)$ is the class of
+$\alpha$ in $\mathbb T=\R/\pi\mathbb Z$. Write $d$ for the
+shorter arc distance on $\mathbb T$ and put
+\[
+ \Delta(s,t)=|\sin(s-t)|\qquad(s,t\in\mathbb T).
+\]
+This function is $1$-Lipschitz in each variable.
+
+\begin{lemma}\label{tri:opposite}
+Chains $A,B$ of opposite signs satisfy
+\[
+ M(A)M(B)\ge\Delta(\phi(A),\phi(B)).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $A=(x_i)$, $B=(y_j)$ with signs $+1,-1$, respectively,
+and use the real angles $\alpha,\beta$ from their definitions.
+The lengths $u_i=t_{x_i}$ and $v_j=t_{y_j}$ are positive and
+tend to zero. Put $m(x)=\min(x_p,x_q)$. Along $A$,
+\[
+ m(x_i)=o(u_i u_{i+1}).
+\]
+Indeed the smaller of the two coordinates of $x_i$ is eventually
+the one tending to $1$ in $x_{i+1}$. Their product in that
+coordinate is bounded by $-T_{x_i}\cdot T_{x_{i+1}}=o(u_i u_{i+1})$
+by orthogonality and the limiting right angle. The same estimate
+holds along $B$.
+
+Choose an odd residue class of $k$ modulo four such that
+$\cos(\alpha-\beta+k\pi/2)=-|\sin(\alpha-\beta)|$.
+For large $k$ in this class, Lemma~\ref{lem:crossing} gives
+$i+j=k$, with $i,j$ both tending to infinity, such that
+$u_i\ge v_{j+1}$ and $v_j>u_{i+1}$. As the parities differ,
+the smaller coordinates are in opposite positions. Hence
+\[
+ \frac{(x_i)_p(y_j)_p+(x_i)_q(y_j)_q}{u_i v_j}
+ \le \frac{m(x_i)}{u_i u_{i+1}}+
+      \frac{m(y_j)}{v_j v_{j+1}}\longrightarrow0 .
+\]
+The cosine in \eqref{tri:product} tends to $-|\sin(\alpha-\beta)|$.
+Taking an upper limit and using $x_i\cdot y_j\ge0$ gives
+\[
+ 0\le\limsup_k a_r(x_i)a_r(y_j)-|\sin(\alpha-\beta)|
+ \le M(A)M(B)-\Delta(\phi(A),\phi(B)).
+ \qedhere
+\]
+\end{proof}
+
+\subsection*{Forcing a chain in a prescribed arc}
+
+We next use the fifth colour to control $M(C)$ in terms of
+$\phi(C)$. The final argument will need two disjoint closed arcs
+of equal length in $\mathbb T$. The first edge of each path
+will allow us to force its phase into an arc of length strictly
+less than $\pi/2$.
+
+Let
+\[
+ W_*=\{x\in V:x_r\le3t_x\},\qquad \tau=1/10.
+\]
+A point of $W_*$ with zero projection is a nonnegative combination
+of $p,q$, so by \eqref{tri:positive} it has no neighbour in $U$.
+Consider the compact set of adjacent pairs $x,y\in W_*$ with
+$t_x\ge\tau$. Both projections are nonzero, and their angle is
+strictly greater than $\pi/2$. Thus we may fix $0<\delta<\pi/4$
+such that every such angle is at least $\pi/2+\delta$.
+If there are no such pairs, any such $\delta$ will do. Put
+\[
+ \ell=\pi/2-\delta .
+\]
+
+\begin{lemma}\label{tri:weight}
+Let $J$ be any closed arc of length $\ell$ in $\mathbb T$ and
+let $w:J\to[1/2,\infty)$ be continuous with
+\begin{equation}\label{tri:weightbound}
+ w(s)w(t)\ge\Delta(s,t)\qquad (s,t\in J).
+\end{equation}
+For each sign $\sigma$ there is a chain $C$ of that sign with
+$\phi(C)\in J$ and $M(C)\le w(\phi(C))$.
+\end{lemma}
+
+\begin{proof}
+Define on the whole phase circle
+\[
+ f(s)=\min_{a\in J}\bigl(w(a)+2d(s,a)\bigr).
+\]
+This is continuous, at least $1/2$, and at most $w$ on $J$.
+For any $s,t,a,b\in\mathbb T$ and $c,e\ge1/2$ we have
+\begin{equation}\label{tri:extend}
+ \begin{aligned}
+ (c+2d(s,a))(e+2d(t,b))&\ge ce+d(s,a)+d(t,b)\\
+ &\ge ce+\Delta(s,t)-\Delta(a,b).
+ \end{aligned}
+\end{equation}
+Taking minimisers $a,b$ for $s,t$ and putting $c=w(a)$,
+$e=w(b)$ gives $f(s)f(t)\ge\Delta(s,t)$.
+
+\paragraph{The fifth colour.}
+Remove from $V$ the union of the three relatively open sets
+given by
+\[
+ \begin{aligned}
+ &x_r>3t_x,\\
+ &0<t_x<1/4,\quad x_p>3/4,\quad a_r(x)>f(\theta_x),\\
+ &0<t_x<1/4,\quad x_q>3/4,\quad a_r(x)>f(\theta_x-\pi/2).
+ \end{aligned}
+\]
+Here arguments of $f$ are taken modulo $\pi$.
+The union is independent. Every removed point has $x_r>t_x/2$,
+so the $r$-coordinate suffices for a pair meeting the first set.
+Within the second or the third set the common large coordinate
+suffices. For $x$ in the second and $y$ in the third we have
+\[
+ a_r(x)a_r(y)>
+ \Delta(\theta_x,\theta_y-\pi/2)=|\cos(\theta_x-\theta_y)|.
+\]
+Thus the compact remainder $W\subset W_*$ has no compact
+$4$-cover. Indeed one could enlarge the four compact independent
+sets to relatively open neighbourhoods in $V$ with independent
+closures, by continuity and compactness. The compact set left
+outside the neighbourhoods would be contained in the removed
+union and would supply the fifth set.
+
+\paragraph{The path of conflicts.}
+Choose a real lift of $J$. Extend it by $\delta$ to the left
+if $\sigma=+1$, to the right if $\sigma=-1$. This gives an
+interval $I$ of length $\pi/2$. Use the four closed quadrants
+$I_j=I+j\pi/2$ modulo $2\pi$, with $j$ modulo four.
+
+Apply Lemma~\ref{lem:marking} on $W$, labelling a point by the
+larger of its $p,q$ coordinates and retaining both labels in a tie.
+Use reserve colours $1,3$ for $p$ and $0,2$ for $q$.
+For $t_x\le\tau$ we have
+\[
+ x_p^2+x_q^2\ge1-10t_x^2\ge9/10.
+\]
+The labelled coordinate is therefore at least $1/2$, and two
+points in this range with the same label have inner product
+at least $1/4-\tau^2$. For each $0<\epsilon<\tau$ we can choose
+$0<\eta<\epsilon$ so small that these pairs are free of conflicts,
+as are pairs in a common quadrant with at least one projection
+of length at least $\epsilon$. Indeed, on the compact set
+$t_x\ge\epsilon$ in $W$, both coordinates have positive lower
+bounds by \eqref{tri:positive}. A point with $t_x<\epsilon$
+has its labelled coordinate at least $1/2$, and the projection
+inner product within a quadrant is nonnegative.
+
+Starting at the root supplied by Lemma~\ref{lem:marking}, always
+move by $-\sigma$ in the quadrant index until reaching a leaf.
+This gives a finite path from $t_x<\epsilon$ to $t_x\ge\tau$
+with each successive inner product at most $\eta$.
+Every nonterminal point has label $p$ in an even quadrant and
+$q$ in an odd one. The lengths of the paths tend to infinity
+as $\epsilon\downarrow0$. Otherwise a subsequence of fixed
+length would give an orthogonal path from zero projection
+to nonzero projection in $W_*$, which we have ruled out.
+
+\paragraph{Keeping the first edge.}
+Reverse the paths, retaining the leaf as the first point.
+Pass to a subsequence with fixed first quadrant index $j_0$.
+By compactness and diagonal extraction we obtain an infinite
+orthogonal path $(z_n)_{n\ge0}$ in $W$ with $t_{z_0}\ge\tau$
+and quadrant indices $j_n=j_0+\sigma n$ modulo four.
+All projections are nonzero, by induction from the first point.
+The closed label conditions give the indicated parity rule
+for $n\ge1$. Write
+\[
+ \theta_{z_n}=b_n+j_n\pi/2\pmod{2\pi},\qquad b_n\in I.
+\]
+The angle between successive projections equals
+$\pi/2+\sigma(b_{n+1}-b_n)\in[0,\pi]$. It exceeds $\pi/2$,
+and for the first edge
+\[
+ \sigma(b_1-b_0)\ge\delta .
+\]
+Hence $b_n$ is strictly monotone and its limit lies in the
+chosen lift of $J$.
+
+The successive angles tend to $\pi/2$. Thus $t_{z_n}\to0$,
+for otherwise a subsequential limit of successive points would
+give an adjacent pair with first projection nonzero, hence both
+nonzero, making a right angle. Also $(z_n)_r\to0$ by the
+definition of $W_*$. Every limit of successive points is now
+an orthogonal pair of unit vectors in the nonnegative quadrant
+of $\spn\{p,q\}$, necessarily the two vectors $p,q$. The labels determine
+their order.
+
+Start a tail $(x_n)$ at any index after the first with quadrant
+index zero. Then $x_{2j}\to p$, $x_{2j+1}\to q$ and the angles
+satisfy the chain condition with $\alpha=\lim b_n$.
+For all sufficiently large even indices the second removal
+condition gives $a_r(x_n)\le f(\theta_{x_n})$, and for odd
+indices the third gives $a_r(x_n)\le f(\theta_{x_n}-\pi/2)$.
+In both cases the argument tends to $\alpha$ modulo $\pi$.
+The resulting chain $C$ therefore has phase in $J$ and
+$M(C)\le f(\phi(C))\le w(\phi(C))$.
+\end{proof}
+
+\subsection*{Two disjoint arcs}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:triple}]
+Every chain $A$ satisfies
+\begin{equation}\label{tri:lower}
+ M(A)\ge1/\sqrt2.
+\end{equation}
+Indeed choose any arc of length $\ell$ within
+$[\phi(A)+\pi/4,\phi(A)+3\pi/4]$ modulo $\pi$.
+Lemma~\ref{tri:weight} with $w=1$ gives an opposite chain $B$
+with phase in this arc and $M(B)\le1$. Apply
+Lemma~\ref{tri:opposite}.
+
+Fix a sign and a closed arc $J$ of length $\ell$. For every
+$\xi>0$ there are two chains $A,B$ of that sign with phases
+in $J$ such that
+\begin{equation}\label{tri:same}
+ M(A)M(B)<\Delta(\phi(A),\phi(B))+\xi .
+\end{equation}
+To see this, suppose the reverse weak inequality holds for
+all such pairs, allowing $A=B$. Define
+\[
+ g(s)=\inf_C\bigl(M(C)+2d(s,\phi(C))\bigr)\qquad (s\in J),
+\]
+where $C$ runs over the same family. This family is nonempty
+by Lemma~\ref{tri:weight} with $w=1$. Thus $g$ is finite,
+$2$-Lipschitz and at least $1/\sqrt2$. By \eqref{tri:extend}
+applied to each pair of chains and then taking the two infima,
+\[
+ g(s)g(t)\ge\Delta(s,t)+\xi .
+\]
+Choose $\rho<1$ close enough to $1$ that
+$\rho\ge1/\sqrt2$ and $\rho^2(1+\xi)\ge1$.
+Since $\Delta\le1$, the weight $w=\rho g$ satisfies
+\eqref{tri:weightbound} and is at least $1/2$.
+Lemma~\ref{tri:weight} would give a chain in this family with
+\[
+ M(C)\le \rho g(\phi(C))<g(\phi(C))\le M(C),
+\]
+a contradiction proving \eqref{tri:same}.
+
+Finally choose $0<\xi<1/2$ with $2\xi+\xi^2<\sin^2\delta$.
+Use \eqref{tri:same} with sign $+1$ on $[0,\ell]$ and sign
+$-1$ on $[\pi/2,\pi/2+\ell]$. Within each pair the phases
+are distinct by \eqref{tri:lower}. In the indicated lifts
+write them in order as $s<t<u<v$, and let $P$ be the product
+of the four values of $M$. The two instances of \eqref{tri:same}
+give
+\[
+ P<\sin(t-s)\sin(v-u)+2\xi+\xi^2.
+\]
+On the other hand, comparing opposite signs by
+Lemma~\ref{tri:opposite} and using the sine form of Ptolemy's
+identity gives
+\[
+ \begin{aligned}
+ P&\ge \sin(u-s)\sin(v-t)\\
+  &=\sin(t-s)\sin(v-u)+\sin(v-s)\sin(u-t)\\
+  &\ge\sin(t-s)\sin(v-u)+\sin^2\delta .
+ \end{aligned}
+\]
+The identity follows by the sine addition formula, and the
+last step uses $v-s,u-t\in[\delta,\pi-\delta]$. This contradicts
+the choice of $\xi$ and completes the proof.
+\end{proof}
+
+\section*{Disclosure}
+Siyuan Li set the research goals and acceptance criteria and
+organised the project. OpenAI Codex with GPT models developed
+the arguments, wrote the manuscript and conducted the internal
+reviews. There has been no independent human verification.
+No claim of priority is made.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BBG}
+S.~Bartz, H.~H.~Bauschke and Y.~Gao,
+\emph{On the equivalence of $c$-potentiability and $c$-path boundedness
+in the sense of Artstein-Avidan, Sadovsky, and Wyczesany},
+\href{https://arxiv.org/pdf/2510.05550v2}{arXiv:2510.05550v2}, 2026.
+
+\bibitem{Chen}
+Chen Zhisui (contributor),
+\emph{Borsuk's Five-Part Theorem for Cospherical Sets in Four Dimensions},
+\href{https://hexagonmath.org/pdf/2612.09482v2}{Hexagon 2612.09482v2}, 2026.
+
+\bibitem{Kolpakov}
+A.~Kolpakov,
+\emph{Borsuk partitions, diameter chords and images of projective spaces},
+\href{https://hexagonmath.org/pdf/2612.08201v3}{Hexagon 2612.08201v3}, 2026.
+
+\bibitem{Li}
+S.~Li,
+\emph{Orthogonality in five dimensions and Borsuk partitions
+of subsets of the three-sphere},
+\href{https://github.com/SatoriYoukai/borsuk-spherical-sets/blob/9b9ad0e050723035298cf29efca17a7ca0974acd/main.pdf}{manuscript},
+2026, revision \texttt{9b9ad0e}.
+
+\bibitem{SagerRight}
+Sager611, \emph{Non-obtuse sets: orthogonality colourings},
+\href{https://github.com/Sager611/riemann/blob/7d89de15eadea4cfb0a88fac1f34c129c05e8390/Borsuk/notes/p20_nonobtuse.md}{public research notes},
+29 November 2026, revision \texttt{7d89de1}.
+
+\bibitem{SagerEdge}
+Sager611, \emph{Edge-plane colouring of spherical diameter graphs},
+\href{https://github.com/Sager611/riemann/blob/7d89de15eadea4cfb0a88fac1f34c129c05e8390/Borsuk/agents/sph/notes/edgeplane.md}{public research notes},
+December 2026, revision \texttt{7d89de1}.
+
+\bibitem{SagerClosed}
+Sager611, \emph{Three contacts at $r=1/3$: every compact admissible set splits},
+\href{https://github.com/Sager611/riemann/blob/7d89de15eadea4cfb0a88fac1f34c129c05e8390/Borsuk/agents/borsukhalf4/CLOSED.md}{public research notes},
+December 2026, revision \texttt{7d89de1}.
+
+\bibitem{SagerReduction}
+Sager611, \emph{Three contacts at $r=1/3$: colouring a half circle, finite sets},
+\href{https://github.com/Sager611/riemann/blob/7d89de15eadea4cfb0a88fac1f34c129c05e8390/Borsuk/agents/borsukhalf4/REDUCTION.md}{public research notes},
+December 2026, revision \texttt{7d89de1}.
+
+\end{thebibliography}
+\end{document}
